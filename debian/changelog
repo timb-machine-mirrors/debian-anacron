@@ -1,3 +1,11 @@
+anacron (2.3-13.2) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Install pm-utils hook that starts/stops anacron on suspend/resume; merged
+    from Ubuntu (Closes: #202605)
+
+ -- Peter Eisentraut <petere@debian.org>  Mon, 22 Jun 2009 22:22:35 +0300
+
 anacron (2.3-13.1) unstable; urgency=low
 
   * Non-maintainer upload to fix release goal issue.

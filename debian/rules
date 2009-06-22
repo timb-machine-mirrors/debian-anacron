@@ -36,6 +36,8 @@ install-stamp: build-stamp
 	install debian/0anacron.weekly debian/anacron/etc/cron.weekly/0anacron
 	install debian/0anacron.monthly debian/anacron/etc/cron.monthly/0anacron
 	install -m 755 debian/apm.d debian/anacron/etc/apm/event.d/anacron
+	install -m 755 debian/pm-utils.power.d debian/anacron/usr/lib/pm-utils/power.d/anacron
+	install -m 755 debian/pm-utils.sleep.d debian/anacron/usr/lib/pm-utils/sleep.d/95anacron
 
 	touch install-stamp
 
