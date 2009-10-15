@@ -35,7 +35,7 @@ case "$1" in
     start-stop-daemon --start --exec /usr/sbin/anacron -- -s
     log_end_msg 0
     ;;
-  restart|force-reload)
+  restart|force-reload|reload)
 	# nothing to do
     :
     ;;
@@ -48,7 +48,7 @@ case "$1" in
     exit 4
     ;;
   *)
-    echo "Usage: /etc/init.d/anacron {start|stop}"
+    echo "Usage: /etc/init.d/anacron {start|stop|restart|force-reload|reload}"
     exit 2
     ;;
 esac
