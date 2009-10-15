@@ -1,6 +1,6 @@
 anacron (2.3-14) UNRELEASED; urgency=low
 
-  * New maintainers (closes: #548777)
+  * New maintainers (closes: #546169, #548777)
   * Don't ignore errors from make clean, per lintian
   * Removed useless anacron.postinst file
   * Added Vcs control fields
