@@ -19,7 +19,7 @@ clean:
 	dh_testroot
 	rm -f build-stamp install-stamp
 
-	-$(MAKE) clean
+	$(MAKE) clean
 
 	dh_clean
 
