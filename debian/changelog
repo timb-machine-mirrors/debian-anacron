@@ -1,3 +1,9 @@
+anacron (2.3-14) UNRELEASED; urgency=low
+
+  * New maintainers (closes: #548777)
+
+ -- Peter Eisentraut <petere@debian.org>  Thu, 15 Oct 2009 23:14:52 +0300
+
 anacron (2.3-13.2) unstable; urgency=low
 
   * Non-maintainer upload.

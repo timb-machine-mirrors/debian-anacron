@@ -2,7 +2,8 @@ Source: anacron
 Section: admin
 Priority: optional
 Build-Depends: debhelper (>= 4.0)
-Maintainer: Pascal Hakim <pasc@debian.org>
+Maintainer: Peter Eisentraut <petere@debian.org>
+Uploaders: Antonio Radici <antonio@dyne.org>
 Standards-Version: 3.7.2
 
 Package: anacron
