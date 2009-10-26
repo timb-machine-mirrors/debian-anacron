@@ -133,7 +133,6 @@ consider_job(job_rec *jr)
 		default:
 		    die ("Unknown named period for %s (%d)", jr->ident, jr->named_period);
 	    }
-	    printf ("Checking against %d with %d\n", day_delta, period);
 	    if (day_delta < period && day_delta != bypass)
 	    {
 		/* Job is still too young */
