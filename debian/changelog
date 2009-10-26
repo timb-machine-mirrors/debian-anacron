@@ -13,6 +13,7 @@ anacron (2.3-14) UNRELEASED; urgency=low
   * Fixed incorrect use of SPOOLDIR in readtab.c (closes: #401838)
   * Changed mail-transport-agent to Suggests, and replaced exim4 by
     default-mta (closes: #490785)
+  * Changed default syslog to rsyslog (closes: #526919)
 
  -- Peter Eisentraut <petere@debian.org>  Thu, 15 Oct 2009 23:14:52 +0300
 

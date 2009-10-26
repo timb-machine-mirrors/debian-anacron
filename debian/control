@@ -12,7 +12,7 @@ Package: anacron
 Architecture: any
 Depends: ${shlibs:Depends}, debianutils (>= 1.7), ${misc:Depends}, lsb-base (>= 3.0-10)
 Replaces: pe
-Recommends: cron (>= 3.0pl1-43), sysklogd | system-log-daemon
+Recommends: cron (>= 3.0pl1-43), rsyslog | system-log-daemon
 Suggests: default-mta | mail-transport-agent, powermgmt-base
 Description: cron-like program that doesn't go by time
  Anacron (like `anac(h)ronistic') is a periodic command scheduler.  It
