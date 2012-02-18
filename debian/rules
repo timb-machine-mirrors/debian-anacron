@@ -6,12 +6,13 @@
 override_dh_auto_install:
 	$(MAKE) install PREFIX=debian/anacron MANDIR=debian/anacron/usr/share/man
 	install -m 644 debian/anacrontab debian/anacron/etc/
-	install debian/0anacron.daily debian/anacron/etc/cron.daily/0anacron
-	install debian/0anacron.weekly debian/anacron/etc/cron.weekly/0anacron
-	install debian/0anacron.monthly debian/anacron/etc/cron.monthly/0anacron
 	install -m 755 debian/apm.d debian/anacron/etc/apm/event.d/anacron
 	install -m 755 debian/pm-utils.power.d debian/anacron/usr/lib/pm-utils/power.d/anacron
 	install -m 755 debian/pm-utils.sleep.d debian/anacron/usr/lib/pm-utils/sleep.d/95anacron
+
+override_dh_installcron:
+	dh_installcron
+	dh_installcron --name=0anacron
 
 override_dh_installinit:
 	dh_installinit -u"start 89 2 3 4 5 . stop 11 0 1 6 ."
