@@ -4,7 +4,7 @@ Priority: optional
 Build-Depends: debhelper (>= 7.0.50~)
 Maintainer: Peter Eisentraut <petere@debian.org>
 Uploaders: Antonio Radici <antonio@dyne.org>
-Standards-Version: 3.8.3
+Standards-Version: 3.9.2
 Vcs-Git: git://git.debian.org/git/collab-maint/anacron.git
 Vcs-Browser: http://git.debian.org/?p=collab-maint/anacron.git
 
