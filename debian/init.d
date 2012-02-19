@@ -5,10 +5,15 @@
 # Required-Stop:     $remote_fs $syslog $time
 # Default-Start:     2 3 4 5
 # Default-Stop:
-# Short-Description: Handle anac(h)ronistic cron
+# Short-Description: Run anacron jobs
+# Description: The first purpose of this script is to run anacron at
+#              boot so that it can catch up with missed jobs.  Note
+#              that anacron is not a daemon.  It is run here just once
+#              and is later started by the real cron.  The second
+#              purpose of this script is that said cron job invokes
+#              this script to start anacron at those subsequent times,
+#              to keep the logic in one place.
 ### END INIT INFO
-# /etc/init.d/anacron: start anacron
-#
 
 PATH=/bin:/usr/bin:/sbin:/usr/sbin
 

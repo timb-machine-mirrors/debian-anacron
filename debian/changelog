@@ -5,6 +5,7 @@ anacron (2.3-15) UNRELEASED; urgency=low
   * Updated standards version
   * Removed unnecessary entries from debian/dirs
   * Set init.d Default-Stop to empty (closes: #563834)
+  * Add Description field to init.d
 
  -- Peter Eisentraut <petere@debian.org>  Sun, 19 Feb 2012 14:21:42 +0200
 
