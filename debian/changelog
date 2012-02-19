@@ -4,8 +4,9 @@ anacron (2.3-15) UNRELEASED; urgency=low
   * Use dh_installcron for installing all cron jobs
   * Updated standards version
   * Removed unnecessary entries from debian/dirs
+  * Set init.d Default-Stop to empty (closes: #563834)
 
- -- Peter Eisentraut <petere@debian.org>  Sat, 18 Feb 2012 14:25:40 +0200
+ -- Peter Eisentraut <petere@debian.org>  Sun, 19 Feb 2012 14:21:42 +0200
 
 anacron (2.3-14) unstable; urgency=low
 
