@@ -1,4 +1,4 @@
-anacron (2.3-15) UNRELEASED; urgency=low
+anacron (2.3-15) unstable; urgency=low
 
   * Use dh for building
   * Use dh_installcron for installing all cron jobs
@@ -7,7 +7,7 @@ anacron (2.3-15) UNRELEASED; urgency=low
   * Set init.d Default-Stop to empty (closes: #563834)
   * Add Description field to init.d
 
- -- Peter Eisentraut <petere@debian.org>  Sun, 19 Feb 2012 14:21:42 +0200
+ -- Peter Eisentraut <petere@debian.org>  Sun, 19 Feb 2012 14:45:27 +0200
 
 anacron (2.3-14) unstable; urgency=low
 
