@@ -1,11 +1,19 @@
 anacron (2.3-16) UNRELEASED; urgency=low
 
+  [ Peter Eisentraut ]
   * Updated standards version
   * Fixed spelling in anacrontab man page
   * Added watch file.  Kind of pointless, since upstream is abandoned, but
     to make all the nagging tools happy.
 
- -- Peter Eisentraut <petere@debian.org>  Thu, 01 Mar 2012 21:05:30 +0200
+  [ Simon Ruderich ]
+  * Updated to debhelper level 9, thus enabling hardening flags
+    (closes: #661012)
+  * Fixed "implicit declaration of function" warnings which are necessary
+    for fortify source
+  * Fixed makefile to append to CFLAGS instead of overwriting
+
+ -- Peter Eisentraut <petere@debian.org>  Fri, 02 Mar 2012 20:47:53 +0200
 
 anacron (2.3-15) unstable; urgency=low
 
