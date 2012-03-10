@@ -5,6 +5,8 @@ anacron (2.3-16) UNRELEASED; urgency=low
   * Fixed spelling in anacrontab man page
   * Added watch file.  Kind of pointless, since upstream is abandoned, but
     to make all the nagging tools happy.
+  * Removed inappropriate comments from pm-utils scripts, originally
+    copied from apm script
 
   [ Simon Ruderich ]
   * Updated to debhelper level 9, thus enabling hardening flags
@@ -13,7 +15,7 @@ anacron (2.3-16) UNRELEASED; urgency=low
     for fortify source
   * Fixed makefile to append to CFLAGS instead of overwriting
 
- -- Peter Eisentraut <petere@debian.org>  Fri, 02 Mar 2012 20:47:53 +0200
+ -- Peter Eisentraut <petere@debian.org>  Sun, 11 Mar 2012 00:21:13 +0200
 
 anacron (2.3-15) unstable; urgency=low
 
