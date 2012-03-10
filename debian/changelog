@@ -1,4 +1,4 @@
-anacron (2.3-16) UNRELEASED; urgency=low
+anacron (2.3-16) unstable; urgency=low
 
   [ Peter Eisentraut ]
   * Updated standards version
@@ -15,7 +15,7 @@ anacron (2.3-16) UNRELEASED; urgency=low
     for fortify source
   * Fixed makefile to append to CFLAGS instead of overwriting
 
- -- Peter Eisentraut <petere@debian.org>  Sun, 11 Mar 2012 00:21:13 +0200
+ -- Peter Eisentraut <petere@debian.org>  Sun, 11 Mar 2012 00:27:31 +0200
 
 anacron (2.3-15) unstable; urgency=low
 
