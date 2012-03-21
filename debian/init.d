@@ -18,18 +18,19 @@
 PATH=/bin:/usr/bin:/sbin:/usr/sbin
 
 test -x /usr/sbin/anacron || exit 0
+test -r /etc/default/anacron && . /etc/default/anacron
 
 . /lib/lsb/init-functions
 
 case "$1" in
   start)
     log_daemon_msg "Starting anac(h)ronistic cron" "anacron"
-    if test -x /usr/bin/on_ac_power 
+    if test x"$ANACRON_RUN_ON_BATTERY_POWER" != x"yes" && test -x /usr/bin/on_ac_power
     then
         /usr/bin/on_ac_power >/dev/null
         if test $? -eq 1
         then
-          log_progress_msg "deferred while on battery power."
+          log_progress_msg "deferred while on battery power"
 	  log_end_msg 0
 	  exit 0
         fi

@@ -1,3 +1,10 @@
+anacron (2.3-17) UNRELEASED; urgency=low
+
+  * Add /etc/default/anacron to configure whether anacron should run on
+    battery power (closes: #426294)
+
+ -- Peter Eisentraut <petere@debian.org>  Wed, 21 Mar 2012 21:07:24 +0200
+
 anacron (2.3-16) unstable; urgency=low
 
   [ Peter Eisentraut ]
