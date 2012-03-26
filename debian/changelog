@@ -5,8 +5,9 @@ anacron (2.3-17) UNRELEASED; urgency=low
   * Set update-rc.d stop runlevel arguments to empty, to match LSB
     Default-Stop
   * Add Homepage control field
+  * Don't run anacron jobs under nice (closes: #373950)
 
- -- Peter Eisentraut <petere@debian.org>  Wed, 21 Mar 2012 21:07:24 +0200
+ -- Peter Eisentraut <petere@debian.org>  Mon, 26 Mar 2012 21:09:04 +0300
 
 anacron (2.3-16) unstable; urgency=low
 
