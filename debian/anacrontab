@@ -4,6 +4,8 @@
 
 SHELL=/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+HOME=/root
+LOGNAME=root
 
 # These replace cron's entries
 1	5	cron.daily	run-parts --report /etc/cron.daily

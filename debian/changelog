@@ -6,8 +6,10 @@ anacron (2.3-17) UNRELEASED; urgency=low
     Default-Stop
   * Add Homepage control field
   * Don't run anacron jobs under nice (closes: #373950)
+  * Set HOME and LOGNAME in default anacrontab, to get consistent
+    environment (closes: #297678, #398819)
 
- -- Peter Eisentraut <petere@debian.org>  Mon, 26 Mar 2012 21:09:04 +0300
+ -- Peter Eisentraut <petere@debian.org>  Tue, 27 Mar 2012 19:56:16 +0300
 
 anacron (2.3-16) unstable; urgency=low
 
