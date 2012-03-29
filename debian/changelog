@@ -1,4 +1,4 @@
-anacron (2.3-17) UNRELEASED; urgency=low
+anacron (2.3-17) unstable; urgency=low
 
   * Add /etc/default/anacron to configure whether anacron should run on
     battery power (closes: #426294)
@@ -9,7 +9,7 @@ anacron (2.3-17) UNRELEASED; urgency=low
   * Set HOME and LOGNAME in default anacrontab, to get consistent
     environment (closes: #297678, #398819)
 
- -- Peter Eisentraut <petere@debian.org>  Tue, 27 Mar 2012 19:56:16 +0300
+ -- Peter Eisentraut <petere@debian.org>  Thu, 29 Mar 2012 21:09:47 +0300
 
 anacron (2.3-16) unstable; urgency=low
 
