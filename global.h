@@ -99,6 +99,8 @@ extern int running_jobs,running_mailers;
 
 extern int complaints;
 
+extern char *mail_charset;
+
 /* Function prototypes */
 
 /* main.c */

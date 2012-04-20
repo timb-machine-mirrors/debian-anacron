@@ -1,3 +1,10 @@
+anacron (2.3-18) UNRELEASED; urgency=low
+
+  * Set charset in mails sent by anacron based on system locale, adapted
+    from Debian cron package (closes: #602376)
+
+ -- Peter Eisentraut <petere@debian.org>  Fri, 13 Apr 2012 22:11:40 +0300
+
 anacron (2.3-17) unstable; urgency=low
 
   * Add /etc/default/anacron to configure whether anacron should run on

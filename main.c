@@ -32,6 +32,8 @@
 #include <sys/stat.h>
 #include <string.h>
 #include <stdlib.h> /* for exit() */
+#include <langinfo.h>
+#include <locale.h>
 #include "global.h"
 #include "gregor.h"
 
@@ -53,6 +55,8 @@ sigset_t old_sigmask;                          /* signal mask when started */
 
 job_rec *first_job_rec;
 env_rec *first_env_rec;
+
+char *mail_charset;
 
 static time_t start_sec;                       /* time anacron started */
 static volatile int got_sigalrm, got_sigchld, got_sigusr1;
@@ -428,6 +432,7 @@ main(int argc, char *argv[])
     int j;
 
     int cwd;
+    char *cs;
 
     anacrontab = NULL;
     spooldir = NULL;
@@ -436,6 +441,18 @@ main(int argc, char *argv[])
 	program_name = argv[0];
     else
 	++program_name; /* move pointer to char after '/' */
+
+    /* Get the default locale character set for the mail
+     * "Content-Type: ...; charset=" header
+     */
+    setlocale(LC_CTYPE, "");
+    /* "US-ASCII" is preferred to "ANSI_X3.4-1968" in MIME, even
+     * though "ANSI_X3.4-1968" is the official charset name. */
+    if ((cs = nl_langinfo(CODESET)) && strcmp(cs, "ANSI_X3.4-1968") != 0)
+	mail_charset = strdup(cs);
+    else
+	mail_charset = "US-ASCII";
+    setlocale(LC_CTYPE, "C");
 
     parse_opts(argc, argv);
 

@@ -251,6 +251,9 @@ launch_job(job_rec *jr)
     xwrite(fd, jr->ident);
     xwrite(fd, "' on ");
     xwrite(fd, hostname);
+    xwrite(fd, "\n");
+    xwrite(fd, "Content-Type: text/plain; charset=");
+    xwrite(fd, mail_charset);
     xwrite(fd, "\n\n");
 
     jr->mail_header_size = file_size(fd);
