@@ -1,3 +1,10 @@
+anacron (2.3-19) UNRELEASED; urgency=low
+
+  * Move source format to 3.0 (quilt) with single-debian-patch (adapted
+    from Russ Allbery's packages)
+
+ -- Peter Eisentraut <petere@debian.org>  Sun, 20 May 2012 13:22:41 +0300
+
 anacron (2.3-18) unstable; urgency=low
 
   * Set charset in mails sent by anacron based on system locale, adapted
