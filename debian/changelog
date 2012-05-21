@@ -2,8 +2,11 @@ anacron (2.3-19) UNRELEASED; urgency=low
 
   * Move source format to 3.0 (quilt) with single-debian-patch (adapted
     from Russ Allbery's packages)
+  * Add native upstart support (patch from Steve Langasek) (closes: #671446)
+  * Don't bother with starting anacron on install, since it will be
+    started soon from cron or at boot (helps upstart support).
 
- -- Peter Eisentraut <petere@debian.org>  Sun, 20 May 2012 13:22:41 +0300
+ -- Peter Eisentraut <petere@debian.org>  Mon, 21 May 2012 22:02:30 +0300
 
 anacron (2.3-18) unstable; urgency=low
 

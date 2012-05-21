@@ -24,6 +24,9 @@ test -r /etc/default/anacron && . /etc/default/anacron
 
 case "$1" in
   start)
+    if init_is_upstart 2>/dev/null; then
+        exit 1
+    fi
     log_daemon_msg "Starting anac(h)ronistic cron" "anacron"
     if test x"$ANACRON_RUN_ON_BATTERY_POWER" != x"yes" && test -x /usr/bin/on_ac_power
     then
@@ -46,6 +49,10 @@ case "$1" in
     :
     ;;
   stop)
+    if init_is_upstart 2>/dev/null && status anacron 2>/dev/null | grep -q start
+    then
+        exit 0
+    fi
     log_daemon_msg "Stopping anac(h)ronistic cron" "anacron"
     start-stop-daemon --stop --exec /usr/sbin/anacron --oknodo --quiet
     log_end_msg 0
