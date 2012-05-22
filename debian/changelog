@@ -1,4 +1,4 @@
-anacron (2.3-19) UNRELEASED; urgency=low
+anacron (2.3-19) unstable; urgency=low
 
   * Move source format to 3.0 (quilt) with single-debian-patch (adapted
     from Russ Allbery's packages)
@@ -6,7 +6,7 @@ anacron (2.3-19) UNRELEASED; urgency=low
   * Don't bother with starting anacron on install, since it will be
     started soon from cron or at boot (helps upstart support).
 
- -- Peter Eisentraut <petere@debian.org>  Mon, 21 May 2012 22:02:30 +0300
+ -- Peter Eisentraut <petere@debian.org>  Tue, 22 May 2012 23:35:28 +0300
 
 anacron (2.3-18) unstable; urgency=low
 
