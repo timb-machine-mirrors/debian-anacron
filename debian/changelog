@@ -1,3 +1,10 @@
+anacron (2.3-20) UNRELEASED; urgency=low
+
+  * Remove mention of LOGNAME environment variable from man page.  It is
+    not implemented.
+
+ -- Peter Eisentraut <petere@debian.org>  Sun, 24 Feb 2013 19:47:31 -0500
+
 anacron (2.3-19) unstable; urgency=low
 
   * Move source format to 3.0 (quilt) with single-debian-patch (adapted

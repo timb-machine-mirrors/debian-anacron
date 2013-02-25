@@ -62,8 +62,7 @@ completely independent.
 If a job generates any output on its standard output or standard error,
 the output is mailed to the user running Anacron (usually root), or to
 the address contained by the MAILTO environment variable in the crontab, if such
-exists. If the LOGNAME environment variable is set, it will be used as From:
-field.
+exists.
 .PP
 Informative messages about what Anacron is doing are sent to \fBsyslogd(8)\fR
 under facility \fBcron\fR, priority \fBnotice\fR.  Error messages are sent at
