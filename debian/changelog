@@ -1,9 +1,13 @@
-anacron (2.3-20) UNRELEASED; urgency=low
+anacron (2.3-22) UNRELEASED; urgency=low
 
+  [ Peter Eisentraut ]
   * Remove mention of LOGNAME environment variable from man page.  It is
     not implemented.
 
- -- Peter Eisentraut <petere@debian.org>  Sun, 24 Feb 2013 19:47:31 -0500
+  [ Shawn Landden ]
+  * add systemd anacron.service
+
+ -- Shawn Landden <shawnlandden@gmail.com>  Fri, 12 Jul 2013 15:24:31 -0700
 
 anacron (2.3-19) unstable; urgency=low
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run anacron jobs
+
+[Service]
+ExecStart=/usr/sbin/anacron -d
+
+[Install]
+WantedBy=multi-user.target
+
