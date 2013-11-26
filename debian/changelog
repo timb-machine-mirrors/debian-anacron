@@ -5,7 +5,7 @@ anacron (2.3-22) UNRELEASED; urgency=low
     not implemented.
 
   [ Shawn Landden ]
-  * add systemd anacron.service
+  * add systemd anacron.service (Closes: #688665)
 
  -- Shawn Landden <shawnlandden@gmail.com>  Fri, 12 Jul 2013 15:24:31 -0700
 
