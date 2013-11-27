@@ -7,7 +7,14 @@ anacron (2.3-22) UNRELEASED; urgency=low
   [ Shawn Landden ]
   * add systemd anacron.service (Closes: #688665)
 
- -- Shawn Landden <shawnlandden@gmail.com>  Fri, 12 Jul 2013 15:24:31 -0700
+  [ Laurent Bigonville ]
+  * debian/anacron.service:
+    - Serialize execution of jobs (like when started by the initscript)
+    - Do not print output on stdout, this duplicates the messages in the logs
+    - Run after the time-sync target
+    - Only start the service if we are on AC power
+
+ -- Laurent Bigonville <bigon@debian.org>  Wed, 27 Nov 2013 07:10:18 +0100
 
 anacron (2.3-19) unstable; urgency=low
 
