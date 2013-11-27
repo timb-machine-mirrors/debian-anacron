@@ -12,5 +12,12 @@ result in some jobs not being executed on time.
 Anacron leaves messages in /var/log/syslog and /var/log/messages by
 default.
 
-By default, anacron does not run while on battery power.  See
-/etc/default/anacron to change that.
+By default, anacron does not run while on battery power.
+If you are using SysVinit, see /etc/default/anacron to change that.
+
+If you are using systemd and want to run anacron even when running on battery,
+you should create the following file with the specified content and then call
+"systemctl daemon-reload":
+    /etc/systemd/system/anacron.service.d/on-ac.conf:
+        [Unit]
+        ConditionACPower=
