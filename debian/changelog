@@ -1,5 +1,6 @@
-anacron (2.3-22) UNRELEASED; urgency=low
+anacron (2.3-20) unstable; urgency=medium
 
+  * Team upload.
   [ Peter Eisentraut ]
   * Remove mention of LOGNAME environment variable from man page.  It is
     not implemented.
@@ -15,7 +16,7 @@ anacron (2.3-22) UNRELEASED; urgency=low
     - Only start the service if we are on AC power
   * debian/README.debian: Explain how to run anacron on battery with systemd
 
- -- Laurent Bigonville <bigon@debian.org>  Wed, 27 Nov 2013 07:13:47 +0100
+ -- Laurent Bigonville <bigon@debian.org>  Fri, 27 Dec 2013 18:12:57 +0100
 
 anacron (2.3-19) unstable; urgency=low
 
