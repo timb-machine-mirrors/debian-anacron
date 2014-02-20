@@ -1,3 +1,9 @@
+anacron (2.3-21) UNRELEASED; urgency=medium
+
+  * Respect DEB_HOST_GNU_TYPE when selecting CC for cross-compiling.
+
+ -- Dimitri John Ledkov <xnox@debian.org>  Thu, 20 Feb 2014 01:55:44 +0000
+
 anacron (2.3-20) unstable; urgency=medium
 
   * Team upload.
