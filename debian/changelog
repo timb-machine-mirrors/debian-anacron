@@ -5,8 +5,9 @@ anacron (2.3-21) UNRELEASED; urgency=medium
 
   [ Peter Eisentraut ]
   * Change Vcs-* URLs to canonical locations
+  * Update standards version
 
- -- Peter Eisentraut <petere@debian.org>  Thu, 12 Jun 2014 22:33:15 -0400
+ -- Peter Eisentraut <petere@debian.org>  Thu, 12 Jun 2014 22:38:32 -0400
 
 anacron (2.3-20) unstable; urgency=medium
 
