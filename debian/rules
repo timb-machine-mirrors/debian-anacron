@@ -24,4 +24,4 @@ override_dh_installcron:
 	dh_installcron --name=0anacron
 
 override_dh_installinit:
-	dh_installinit --no-start -u"start 89 2 3 4 5 ."
+	dh_installinit --no-start
