@@ -1,4 +1,4 @@
-anacron (2.3-21) UNRELEASED; urgency=medium
+anacron (2.3-21) unstable; urgency=low
 
   [ Dimitri John Ledkov ]
   * Respect DEB_HOST_GNU_TYPE when selecting CC for cross-compiling.
@@ -8,7 +8,7 @@ anacron (2.3-21) UNRELEASED; urgency=medium
   * Update standards version
   * Remove obsolete update-rc.d arguments (closes: #733299)
 
- -- Peter Eisentraut <petere@debian.org>  Thu, 12 Jun 2014 22:42:16 -0400
+ -- Peter Eisentraut <petere@debian.org>  Sat, 21 Jun 2014 22:19:58 -0400
 
 anacron (2.3-20) unstable; urgency=medium
 
