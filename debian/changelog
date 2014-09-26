@@ -1,9 +1,9 @@
-anacron (2.3-22) UNRELEASED; urgency=low
+anacron (2.3-22) unstable; urgency=low
 
   * Recommend virtual package "cron-daemon" (closes: #752509)
   * Remove archaic version restriction on cron dependency
 
- -- Peter Eisentraut <petere@debian.org>  Tue, 02 Sep 2014 23:05:12 -0400
+ -- Peter Eisentraut <petere@debian.org>  Thu, 25 Sep 2014 23:56:12 -0400
 
 anacron (2.3-21) unstable; urgency=low
 
