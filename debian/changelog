@@ -2,6 +2,8 @@ anacron (2.3-23) UNRELEASED; urgency=medium
 
   * Team upload.
   * Add IgnoreSIGPIPE=false to anacron.service (Closes: #771393)
+  * Add anacron-resume.service file to make sure anacron also runs at resume
+    when running under systemd (Closes: #744753)
 
  -- Ivo De Decker <ivodd@debian.org>  Sun, 28 Dec 2014 19:11:17 +0100
 
