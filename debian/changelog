@@ -1,3 +1,10 @@
+anacron (2.3-23) UNRELEASED; urgency=medium
+
+  * Team upload.
+  * Add IgnoreSIGPIPE=false to anacron.service (Closes: #771393)
+
+ -- Ivo De Decker <ivodd@debian.org>  Sun, 28 Dec 2014 19:11:17 +0100
+
 anacron (2.3-22) unstable; urgency=low
 
   * Recommend virtual package "cron-daemon" (closes: #752509)

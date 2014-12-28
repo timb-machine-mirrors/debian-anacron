@@ -5,6 +5,7 @@ ConditionACPower=true
 
 [Service]
 ExecStart=/usr/sbin/anacron -dsq
+IgnoreSIGPIPE=false
 
 [Install]
 WantedBy=multi-user.target
