@@ -1,21 +1,30 @@
 Source: anacron
 Section: admin
 Priority: optional
-Build-Depends: debhelper (>= 9.20120410),
-	dh-systemd
-Maintainer: Peter Eisentraut <petere@debian.org>
-Uploaders: Antonio Radici <antonio@dyne.org>
-Standards-Version: 3.9.5
+Build-Depends:
+ debhelper (>= 9.20120410),
+ dh-systemd,
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Standards-Version: 4.2.1
+Homepage: http://sourceforge.net/projects/anacron/
 Vcs-Git: git://anonscm.debian.org/collab-maint/anacron.git
 Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/anacron.git
-Homepage: http://sourceforge.net/projects/anacron/
 
 Package: anacron
 Architecture: any
-Depends: ${shlibs:Depends}, debianutils (>= 1.7), ${misc:Depends}, lsb-base (>= 3.0-10)
-Replaces: pe
-Recommends: cron | cron-daemon, rsyslog | system-log-daemon
-Suggests: default-mta | mail-transport-agent, powermgmt-base
+Depends:
+ debianutils (>= 1.7),
+ lsb-base (>= 3.0-10),
+ ${misc:Depends},
+ ${shlibs:Depends},
+Replaces:
+ pe,
+Recommends:
+ cron | cron-daemon,
+ rsyslog | system-log-daemon,
+Suggests:
+ default-mta | mail-transport-agent,
+ powermgmt-base,
 Description: cron-like program that doesn't go by time
  Anacron (like "anac(h)ronistic") is a periodic command scheduler.  It
  executes commands at intervals specified in days.  Unlike cron, it
