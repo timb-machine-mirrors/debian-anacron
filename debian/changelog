@@ -22,8 +22,11 @@ anacron (2.3-25) unstable; urgency=medium
   * debian/default:
     + Add comments on how to handle configurations for AC power on
       systemd-enabled systems. (Closes: #811019).
+  * debian/patches:
+    + Add patch to update anacron(8) man page to mention systemd service
+      files and default behaviour on AC power supply.
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:06:06 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:27:36 -0500
 
 anacron (2.3-24) unstable; urgency=medium
 
