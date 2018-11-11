@@ -54,7 +54,7 @@ case "$1" in
         exit 0
     fi
     log_daemon_msg "Stopping anac(h)ronistic cron" "anacron"
-    start-stop-daemon --stop --exec /usr/sbin/anacron --oknodo --quiet
+    start-stop-daemon --stop --exec /usr/sbin/anacron --oknodo --quiet --retry=USR1/90/TERM/5/KILL/5
     log_end_msg 0
     ;;
   status)

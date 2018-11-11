@@ -16,3 +16,6 @@ Documentation=man:anacron man:anacrontab
 EnvironmentFile=/etc/default/anacron
 ExecStart=/usr/sbin/anacron -dsq
 IgnoreSIGPIPE=false
+KillMode=mixed
+# Use SIGUSR1 to stop gracefully
+KillSignal=SIGUSR1
