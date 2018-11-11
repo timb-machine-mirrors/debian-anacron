@@ -4,5 +4,5 @@
 #
 # Activate anacron service whenever power supply is online.
 
-SUBSYSTEM="power_supply", ATTR{online}=="1", RUN+="/usr/sbin/invoke-rc.d anacron start"
-SUBSYSTEM="power_supply", ATTR{online}=="0", RUN+="/usr/sbin/invoke-rc.d anacron stop"
+SUBSYSTEM=="power_supply", ATTR{online}=="1", RUN+="/usr/sbin/invoke-rc.d anacron start"
+SUBSYSTEM=="power_supply", ATTR{online}=="0", RUN+="/usr/sbin/invoke-rc.d anacron stop"
