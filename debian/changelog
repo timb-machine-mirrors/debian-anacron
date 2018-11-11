@@ -1,13 +1,16 @@
 anacron (2.3-26) unstable; urgency=medium
 
+  * QA upload.
   * debian/60-anacron.rules:
     + Add new udev rule to trigger anacron when external power supply
       is online. (Closes: #864213).
-  * debian/service:
+  * debian/anacron.service:
     + Add "-q" option back to suppress duplicated log in systemd unit
       journal.
+  * debian/README.Debian:
+    + Update document for recent Debian-specific changes.
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 18:12:43 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 18:33:23 -0500
 
 anacron (2.3-25) unstable; urgency=medium
 
