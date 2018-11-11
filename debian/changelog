@@ -9,8 +9,11 @@ anacron (2.3-26) unstable; urgency=medium
       journal.
   * debian/README.Debian:
     + Update document for recent Debian-specific changes.
+  * debian/anacron.{preinst,postinst,postrm}:
+    + Add invocation to dpkg-maintscript-helper to properly remove
+      disappeared upstart conffile. (Closes: #913536).
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 18:33:23 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 18:43:39 -0500
 
 anacron (2.3-25) unstable; urgency=medium
 

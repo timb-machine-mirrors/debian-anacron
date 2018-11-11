@@ -8,4 +8,7 @@ if [ "$1" = "purge" ]; then
 	rm -rf /var/spool/anacron
 fi
 
+dpkg-maintscript-helper rm_conffile \
+        /etc/init/anacron.conf 2.3-26~ anacron -- "$@"
+
 #DEBHELPER#

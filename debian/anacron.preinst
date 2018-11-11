@@ -7,4 +7,7 @@ if dpkg --compare-versions "$2" lt-nl 2.3-24; then
 	deb-systemd-helper unmask anacron-resume.service >/dev/null
 fi
 
+dpkg-maintscript-helper rm_conffile \
+        /etc/init/anacron.conf 2.3-26~ anacron -- "$@"
+
 #DEBHELPER#
