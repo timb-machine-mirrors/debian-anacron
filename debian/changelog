@@ -8,8 +8,11 @@ anacron (2.3-25) unstable; urgency=medium
     + Bump Standards-Version to 4.2.1.
     + Update Vcs-* fields and use git repo under Salsa Debian group.
     + Remove dependency to transitional package dh-systemd.
+  * debian/anacron.service:
+    - Do not include [Install] section since the service should only be
+      triggered by systemd timer. (Closes: #903981).
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 09:57:02 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 10:05:41 -0500
 
 anacron (2.3-24) unstable; urgency=medium
 
