@@ -14,7 +14,7 @@ Documentation=man:anacron man:anacrontab
 
 [Service]
 EnvironmentFile=/etc/default/anacron
-ExecStart=/usr/sbin/anacron -dsq
+ExecStart=/usr/sbin/anacron -dsq $ANACRON_ARGS
 IgnoreSIGPIPE=false
 KillMode=mixed
 # Use SIGUSR1 to stop gracefully

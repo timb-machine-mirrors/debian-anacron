@@ -41,7 +41,7 @@ case "$1" in
 
     # on_ac_power doesn't exist, on_ac_power returns 0 (ac power being used)
     # or on_ac_power returns 255 (undefined, desktop machine without APM)
-    start-stop-daemon --start --exec /usr/sbin/anacron -- -s
+    start-stop-daemon --start --exec /usr/sbin/anacron -- $ANACRON_ARGS
     log_end_msg 0
     ;;
   restart|force-reload|reload)
