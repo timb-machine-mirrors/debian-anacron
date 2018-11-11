@@ -1,3 +1,9 @@
+# Environment File for anacron
+#
+# NOTE: This file only works when you are not using systemd.
+#       Please read /usr/share/doc/anacron/README.Debian
+#       to see how to adjust program behaviour on AC power.
+#
 # If set to "yes", start anacron even when on battery power.  By
 # default, the /etc/init.d/anacron script tries to avoid running
 # anacron unless on AC power, so as to avoid running down the battery.
