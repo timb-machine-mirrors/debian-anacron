@@ -19,6 +19,7 @@ anacron (2.3-25) unstable; urgency=medium
   * debian/init.d:
     + Use SIGUSR1 in start-stop-daemon top gracefuly stop anacron
       in sysvinit-compatible service. (Closes: #730595).
+  * debian/upstart: Remove upstart service file.
   * debian/default:
     + Add comments on how to handle configurations for AC power on
       systemd-enabled systems. (Closes: #811019).
@@ -26,7 +27,7 @@ anacron (2.3-25) unstable; urgency=medium
     + Add patch to update anacron(8) man page to mention systemd service
       files and default behaviour on AC power supply.
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:27:36 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:30:50 -0500
 
 anacron (2.3-24) unstable; urgency=medium
 
