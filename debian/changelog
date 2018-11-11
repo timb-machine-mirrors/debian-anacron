@@ -15,6 +15,7 @@ anacron (2.3-25) unstable; urgency=medium
       AC power is not connected.
     + Add /etc/default/anacron file as EnvironmentFile.
     + Use SIGUSR1 and KillMode=mixed to gracefully stop the service.
+    + Update cmdline arguments (do not use -q to suppress messages).
   * debian/init.d:
     + Use SIGUSR1 in start-stop-daemon top gracefuly stop anacron
       in sysvinit-compatible service. (Closes: #730595).
@@ -31,7 +32,7 @@ anacron (2.3-25) unstable; urgency=medium
       instead.
   * debian/changelog: Remove trailing spaces.
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:54:29 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 13:02:34 -0500
 
 anacron (2.3-24) unstable; urgency=medium
 
