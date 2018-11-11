@@ -29,8 +29,9 @@ anacron (2.3-25) unstable; urgency=medium
   * debian/rules:
     - Do not use dh_systemd sequence anymore; use dh_installsystemd
       instead.
+  * debian/changelog: Remove trailing spaces.
 
- -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:44:30 -0500
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Nov 2018 12:54:29 -0500
 
 anacron (2.3-24) unstable; urgency=medium
 
@@ -275,7 +276,7 @@ anacron (2.3-10) unstable; urgency=low
   * Fixed a printf segfault when DEBUG mode is enabled
     (Thanks to Martin Quinson <mquinson@ens-lyon.fr>)
     (Closes: #257669)
-  * Added two variables to change the ability to change the 
+  * Added two variables to change the ability to change the
     destination and source emails for anacron emails
     (Thanks to Martin Quinson <mquinson@ens-lyon.fr>)
     (Closes: #223337)
@@ -310,7 +311,7 @@ anacron (2.3-9) unstable; urgency=low
    * Added an extra anacrontab entry (@monthly) which can be used to
      schedule a job to run once a month.
      (Closes: #35754, #43947)
-   * Add the ability for normal users to run anacron by specifying a 
+   * Add the ability for normal users to run anacron by specifying a
      spool directory.
      (Closes: #65853)
 
@@ -363,7 +364,7 @@ anacron (2.3-7) unstable; urgency=high
     Closes: #140911 (and a few more via merge)
   * postrm deletes /var/spool/anacron, Closes: #102638
 
- -- Sean 'Shaleh' Perry <shaleh@debian.org>  Tue, 11 Jun 2002 08:20:46 -0700 
+ -- Sean 'Shaleh' Perry <shaleh@debian.org>  Tue, 11 Jun 2002 08:20:46 -0700
 
 anacron (2.3-6) unstable; urgency=low
 
@@ -427,10 +428,10 @@ anacron (2.2-1) unstable; urgency=low
 
 anacron (2.1-5.1) frozen unstable; urgency=low
 
-  * Non maintainer upload. Shaleh, please forgive me, but this is a 
-    really small change and I would really hate to see reports that 
+  * Non maintainer upload. Shaleh, please forgive me, but this is a
+    really small change and I would really hate to see reports that
     the installation does not work because of broken task packages...
-  * [RC] Name exim as solution for mail-transport-agent in Depends line. 
+  * [RC] Name exim as solution for mail-transport-agent in Depends line.
     Otherwise tasksel will break on the task-dialup package (closes: #64599).
   * I'm dumb - uploaded to unstable only *sigh*
 
@@ -445,7 +446,7 @@ anacron (2.1-5) unstable; urgency=low
 
 anacron (2.1-4) unstable; urgency=low
 
-  * Closes: #45954 
+  * Closes: #45954
 
  -- Sean E. Perry <shaleh@debian.org>  Wed, 29 Sep 1999 11:20:12 -0700
 
@@ -470,13 +471,13 @@ anacron (2.1-1) unstable; urgency=low
 
 anacron (2.0.1-5) unstable; urgency=low
 
-  * D'uh, closes #37344, learn to type Sean (-: 
+  * D'uh, closes #37344, learn to type Sean (-:
 
  -- Sean E. Perry <shaleh@debian.org>  Sun,  9 May 1999 00:21:22 -0400
 
 anacron (2.0.1-4) unstable; urgency=low
 
-  * check for anacron's existence in conffiles 
+  * check for anacron's existence in conffiles
   * clean up in rules file
 
  -- Sean E. Perry <shaleh@debian.org>  Thu,  6 May 1999 23:19:45 -0400
@@ -513,10 +514,10 @@ anacron (2.0.1-1.1) frozen unstable; urgency=low
 anacron (2.0.1-1) frozen unstable; urgency=low
 
   * New upstream release (contains only bug fixes; fixes:bug#19557)
-  
+
   * Recommend "cron (>= 3.0pl1-43)" which does not include the obsolete
     cronanacron script anymore
-  
+
   * Install manual pages with correct file permissions
     (detected by Lintian)
 
