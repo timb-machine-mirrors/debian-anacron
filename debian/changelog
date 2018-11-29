@@ -1,3 +1,14 @@
+anacron (2.3-27) UNRELEASED; urgency=medium
+
+  * debian/apm.d,pm-tuils*:
+    Remove trigger of apmd and pm-tuils since those tools are both
+    obsoleted.
+  * debian/anacron.service: Add [Install] section back since enabling
+    this service is harmless and removing it would left broken symlink
+    in the system. (Closes: #913584)
+
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:02:16 -0500
+
 anacron (2.3-26) unstable; urgency=medium
 
   * QA upload.

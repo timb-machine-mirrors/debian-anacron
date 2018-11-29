@@ -19,3 +19,6 @@ IgnoreSIGPIPE=false
 KillMode=mixed
 # Use SIGUSR1 to stop gracefully
 KillSignal=SIGUSR1
+
+[Install]
+WantedBy=multi-user.target
