@@ -2,7 +2,7 @@
 Description=Trigger anacron every hour
 
 [Timer]
-OnCalendar=hourly
+OnCalendar=*-*-* 07..23:30
 RandomizedDelaySec=5m
 Persistent=true
 

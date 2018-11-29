@@ -9,8 +9,11 @@ anacron (2.3-27) UNRELEASED; urgency=medium
   * debian/anacron.maintscript: Use .maintscript file to store
     instructions of dpkg-maintscript-helper. Thanks to Michael Biebl
     for the suggestion.
+  * debian/anacron.timer: Do not trigger hourly timer between 23:30
+    and 07:30. This prevents from daily / monthly jobs from executing
+    shortly after midnight. (Closes: #866041)
 
- -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:02:16 -0500
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:28:05 -0500
 
 anacron (2.3-26) unstable; urgency=medium
 
