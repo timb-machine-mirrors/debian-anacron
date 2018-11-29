@@ -1,8 +1,13 @@
-anacron (2.3-27) UNRELEASED; urgency=medium
+anacron (2.3-27~exp1) experimental; urgency=medium
 
   * debian/apm.d,pm-utils*:
     Remove trigger of apmd and pm-tuils since those tools are both
     obsoleted. (Closes: #565480)
+  * debian/anacron.udev:
+    Also drop udev rules to trigger service on power online; this
+    already raised some regressions that battery-powered mouses and
+    keyboards' action can also trigger event as well, which made
+    anacron run too frequently. (Closes: #914795)
   * debian/anacron.service: Add [Install] section back since enabling
     this service is harmless and removing it would left broken symlink
     in the system. (Closes: #913584)
@@ -17,7 +22,7 @@ anacron (2.3-27) UNRELEASED; urgency=medium
     hourly between 07:30 to 23:30. The cron trigger will only work
     when systemd is not enabled. (Closes: #851633)
 
- -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:35:56 -0500
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 13:36:18 -0500
 
 anacron (2.3-26) unstable; urgency=medium
 
