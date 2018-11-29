@@ -1,5 +1,6 @@
 anacron (2.3-27~exp1) experimental; urgency=medium
 
+  * QA upload.
   * debian/apm.d,pm-utils*:
     Remove trigger of apmd and pm-tuils since those tools are both
     obsoleted. (Closes: #565480)
@@ -24,7 +25,7 @@ anacron (2.3-27~exp1) experimental; urgency=medium
   * anacron.8: Further document Debian-specific modifications and
     the way anacron is triggered on the system.
 
- -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 13:59:38 -0500
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 14:09:50 -0500
 
 anacron (2.3-26) unstable; urgency=medium
 
