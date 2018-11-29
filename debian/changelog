@@ -10,10 +10,14 @@ anacron (2.3-27) UNRELEASED; urgency=medium
     instructions of dpkg-maintscript-helper. Thanks to Michael Biebl
     for the suggestion.
   * debian/anacron.timer: Do not trigger hourly timer between 23:30
-    and 07:30. This prevents from daily / monthly jobs from executing
-    shortly after midnight. (Closes: #866041)
+    and 07:30 for systemd-enabled systems. This prevents daily /
+    monthly jobs from executing shortly after midnight.
+    (Closes: #866041)
+  * debian/cron.d: Switch from trigger daily to only trigger anacron
+    hourly between 07:30 to 23:30. The cron trigger will only work
+    when systemd is not enabled. (Closes: #851633)
 
- -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:28:05 -0500
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:35:56 -0500
 
 anacron (2.3-26) unstable; urgency=medium
 
