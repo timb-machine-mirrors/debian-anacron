@@ -21,8 +21,10 @@ anacron (2.3-27~exp1) experimental; urgency=medium
   * debian/cron.d: Switch from trigger daily to only trigger anacron
     hourly between 07:30 to 23:30. The cron trigger will only work
     when systemd is not enabled. (Closes: #851633)
+  * anacron.8: Further document Debian-specific modifications and
+    the way anacron is triggered on the system.
 
- -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 13:36:18 -0500
+ -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 13:59:38 -0500
 
 anacron (2.3-26) unstable; urgency=medium
 
