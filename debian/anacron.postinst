@@ -1,8 +1,0 @@
-#!/bin/sh
-
-set -e
-
-dpkg-maintscript-helper rm_conffile \
-        /etc/init/anacron.conf 2.3-26~ anacron -- "$@"
-
-#DEBHELPER#

@@ -6,6 +6,9 @@ anacron (2.3-27) UNRELEASED; urgency=medium
   * debian/anacron.service: Add [Install] section back since enabling
     this service is harmless and removing it would left broken symlink
     in the system. (Closes: #913584)
+  * debian/anacron.maintscript: Use .maintscript file to store
+    instructions of dpkg-maintscript-helper. Thanks to Michael Biebl
+    for the suggestion.
 
  -- Boyuan Yang <byang@debian.org>  Thu, 29 Nov 2018 11:02:16 -0500
 
