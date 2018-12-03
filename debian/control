@@ -5,6 +5,7 @@ Build-Depends:
  debhelper-compat (= 11),
 Maintainer: Debian QA Group <packages@qa.debian.org>
 Standards-Version: 4.2.1
+Rules-Requires-Root: no
 Homepage: http://sourceforge.net/projects/anacron/
 Vcs-Git: https://salsa.debian.org/debian/anacron.git
 Vcs-Browser: https://salsa.debian.org/debian/anacron
