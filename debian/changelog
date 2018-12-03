@@ -6,8 +6,9 @@ anacron (2.3-27) unstable; urgency=medium
     + Build-depends on debhelper-compat (= 11) and remove old
       debian/compat file.
     + Use Rules-Requires-Root: no.
+  * readtab.c: Fix a typo.
 
- -- Boyuan Yang <byang@debian.org>  Mon, 03 Dec 2018 14:01:37 -0500
+ -- Boyuan Yang <byang@debian.org>  Mon, 03 Dec 2018 14:11:21 -0500
 
 anacron (2.3-27~exp1) experimental; urgency=medium
 
@@ -74,7 +75,7 @@ anacron (2.3-25) unstable; urgency=medium
     + Use SIGUSR1 and KillMode=mixed to gracefully stop the service.
     + Update cmdline arguments (do not use -q to suppress messages).
   * debian/init.d:
-    + Use SIGUSR1 in start-stop-daemon top gracefuly stop anacron
+    + Use SIGUSR1 in start-stop-daemon top gracefully stop anacron
       in sysvinit-compatible service. (Closes: #730595).
   * debian/upstart: Remove upstart service file.
   * debian/default:
@@ -293,7 +294,7 @@ anacron (2.3-12) unstable; urgency=medium
     (Closes: #331739)
   * Changed default path to the default cron one to reduce confusion
     (Closes: #304327)
-  * Bumped up the debhelper compability version to 4
+  * Bumped up the debhelper compatibility version to 4
   * Bumped standards version to 3.7.2
   * Cleaned up debian/
   * Added { and } to the Usage line to make bash competition work
@@ -405,7 +406,7 @@ anacron (2.3-8) unstable; urgency=low
   * Make the From field in mails RFC2822-compliant
     (Patch from Santiago Villa <sanvila@unex.es>)
     (Closes: #163083)
-  * Update depency on exim to exim4, which is the new standard mailer
+  * Update dependency on exim to exim4, which is the new standard mailer
     (Closes: #228571)
   * Make "/etc/init.d/anacron stop" try to stop anacron
     (Closes: #97969)
