@@ -1,3 +1,12 @@
+anacron (2.3-27) UNRELEASED; urgency=medium
+
+  * QA upload.
+  * debian/control:
+    + Build-depends on debhelper-compat (= 11) and remove old
+      debian/compat file.
+
+ -- Boyuan Yang <byang@debian.org>  Mon, 03 Dec 2018 14:00:18 -0500
+
 anacron (2.3-27~exp1) experimental; urgency=medium
 
   * QA upload.

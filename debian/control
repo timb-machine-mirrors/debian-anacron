@@ -2,7 +2,7 @@ Source: anacron
 Section: admin
 Priority: optional
 Build-Depends:
- debhelper (>= 11),
+ debhelper-compat (= 11),
 Maintainer: Debian QA Group <packages@qa.debian.org>
 Standards-Version: 4.2.1
 Homepage: http://sourceforge.net/projects/anacron/
