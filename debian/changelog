@@ -6,9 +6,10 @@ anacron (2.3-27) unstable; urgency=medium
     + Build-depends on debhelper-compat (= 11) and remove old
       debian/compat file.
     + Use Rules-Requires-Root: no.
+  * debian/copyright: Update anacron homepage.
   * readtab.c: Fix a typo.
 
- -- Boyuan Yang <byang@debian.org>  Mon, 03 Dec 2018 14:11:21 -0500
+ -- Boyuan Yang <byang@debian.org>  Mon, 03 Dec 2018 14:13:47 -0500
 
 anacron (2.3-27~exp1) experimental; urgency=medium
 

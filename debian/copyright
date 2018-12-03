@@ -19,7 +19,7 @@ This is the Debian Linux prepackaged version of the anacron utility.
     Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
-anacron can be found on http://www.sourceforge.net.
+anacron can be found on https://sourceforge.net/projects/anacron/.
 
 On Debian Linux systems, the complete text of the GNU General
-Public License can be found in /usr/share/common-licenses/GPL-2.
+Public License version 2 can be found in /usr/share/common-licenses/GPL-2.
