@@ -21,9 +21,9 @@ Replaces:
  pe,
 Recommends:
  cron | cron-daemon,
- rsyslog | system-log-daemon,
 Suggests:
  default-mta | mail-transport-agent,
+ rsyslog | system-log-daemon,
  powermgmt-base,
 Description: cron-like program that doesn't go by time
  Anacron (like "anac(h)ronistic") is a periodic command scheduler.  It
