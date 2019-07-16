@@ -17,8 +17,6 @@ Depends:
  lsb-base (>= 3.0-10),
  ${misc:Depends},
  ${shlibs:Depends},
-Replaces:
- pe,
 Recommends:
  cron | cron-daemon,
 Suggests:
