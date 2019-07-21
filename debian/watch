@@ -1,2 +1,2 @@
 version=3
-http://sf.net/anacron/anacron-(.+)\.tar\.gz  debian  uupdate
+https://sf.net/anacron/anacron-(.+)\.tar\.gz  debian  uupdate
