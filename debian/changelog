@@ -1,3 +1,12 @@
+anacron (2.3-30) UNRELEASED; urgency=medium
+
+  * Use secure URI in debian/watch.
+  * Add missing colon in closes line.
+  * Set upstream metadata fields: Archive.
+  * Fix day-of-week for changelog entries 2.1-5.
+
+ -- Debian Janitor <janitor@jelmer.uk>  Sun, 21 Jul 2019 13:50:16 +0000
+
 anacron (2.3-29) unstable; urgency=medium
 
   * QA upload.
@@ -519,7 +528,7 @@ anacron (2.1-5) unstable; urgency=low
   * updates for recent policy
   * Closes: #50255
 
- -- Sean E. Perry <shaleh@debian.org>  Thu, 21 Nov 1999 22:17:33 -0800
+ -- Sean E. Perry <shaleh@debian.org>  Sun, 21 Nov 1999 22:17:33 -0800
 
 anacron (2.1-4) unstable; urgency=low
 
@@ -548,7 +557,7 @@ anacron (2.1-1) unstable; urgency=low
 
 anacron (2.0.1-5) unstable; urgency=low
 
-  * D'uh, closes #37344, learn to type Sean (-:
+  * D'uh, closes: #37344, learn to type Sean (-:
 
  -- Sean E. Perry <shaleh@debian.org>  Sun,  9 May 1999 00:21:22 -0400
 
