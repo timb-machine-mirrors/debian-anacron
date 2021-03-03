@@ -13,10 +13,10 @@ Vcs-Browser: https://salsa.debian.org/debian/anacron
 Package: anacron
 Architecture: any
 Depends:
- debianutils (>= 1.7),
+ debianutils,
  lsb-base (>= 3.0-10),
  ${misc:Depends},
- ${shlibs:Depends},
+ ${shlibs:Depends}
 Recommends:
  cron | cron-daemon,
 Suggests:

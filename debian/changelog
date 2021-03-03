@@ -1,3 +1,10 @@
+anacron (2.3-31) UNRELEASED; urgency=medium
+
+  * Remove constraints unnecessary since stretch:
+    + anacron: Drop versioned constraint on debianutils in Depends.
+
+ -- Debian Janitor <janitor@jelmer.uk>  Mon, 15 Feb 2021 15:41:00 -0000
+
 anacron (2.3-30) unstable; urgency=medium
 
   * QA upload.
