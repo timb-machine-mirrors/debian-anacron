@@ -1,4 +1,4 @@
-anacron (2.3-31) UNRELEASED; urgency=medium
+anacron (2.3-31) unstable; urgency=medium
 
   * QA upload.
 
@@ -6,7 +6,7 @@ anacron (2.3-31) UNRELEASED; urgency=medium
   * Remove constraints unnecessary since stretch:
     + anacron: Drop versioned constraint on debianutils in Depends.
 
- -- Jelmer Vernooĳ <jelmer@debian.org>  Mon, 15 Feb 2021 15:41:00 -0000
+ -- Jelmer Vernooĳ <jelmer@debian.org>  Fri, 20 Aug 2021 13:36:20 +0100
 
 anacron (2.3-30) unstable; urgency=medium
 
