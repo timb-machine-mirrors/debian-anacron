@@ -1,3 +1,11 @@
+anacron (2.3-32) UNRELEASED; urgency=medium
+
+  * Remove constraints unnecessary since buster:
+    + anacron: Drop versioned constraint on lsb-base in Depends.
+    + Remove 2 maintscript entries from 1 files.
+
+ -- Debian Janitor <janitor@jelmer.uk>  Wed, 20 Oct 2021 09:31:36 -0000
+
 anacron (2.3-31) unstable; urgency=medium
 
   * QA upload.

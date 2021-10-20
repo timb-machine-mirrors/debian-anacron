@@ -14,7 +14,7 @@ Package: anacron
 Architecture: any
 Depends:
  debianutils,
- lsb-base (>= 3.0-10),
+ lsb-base,
  ${misc:Depends},
  ${shlibs:Depends}
 Recommends:
