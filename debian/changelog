@@ -6,6 +6,7 @@ anacron (2.3-32) UNRELEASED; urgency=medium
   * Bump debhelper from old 12 to 13.
     + debian/rules: Drop --fail-missing argument to dh_missing, which is now the
       default.
+  * Set upstream metadata fields: Name, Repository.
 
  -- Debian Janitor <janitor@jelmer.uk>  Wed, 20 Oct 2021 09:31:36 -0000
 
