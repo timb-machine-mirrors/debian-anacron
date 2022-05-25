@@ -1,4 +1,4 @@
-anacron (2.3-32) UNRELEASED; urgency=medium
+anacron (2.3-32) unstable; urgency=medium
 
   * QA upload.
 
@@ -12,7 +12,7 @@ anacron (2.3-32) UNRELEASED; urgency=medium
   * Set upstream metadata fields: Name, Repository.
   * Avoid explicitly specifying -Wl,--as-needed linker flag.
 
- -- Jelmer Vernooĳ <jelmer@debian.org>  Wed, 20 Oct 2021 09:31:36 -0000
+ -- Jelmer Vernooĳ <jelmer@debian.org>  Wed, 25 May 2022 14:30:37 +0100
 
 anacron (2.3-31) unstable; urgency=medium
 
