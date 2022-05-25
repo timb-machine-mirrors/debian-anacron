@@ -1,5 +1,8 @@
 anacron (2.3-32) UNRELEASED; urgency=medium
 
+  * QA upload.
+
+  [ Debian Janitor ]
   * Remove constraints unnecessary since buster:
     + anacron: Drop versioned constraint on lsb-base in Depends.
     + Remove 2 maintscript entries from 1 files.
@@ -9,7 +12,7 @@ anacron (2.3-32) UNRELEASED; urgency=medium
   * Set upstream metadata fields: Name, Repository.
   * Avoid explicitly specifying -Wl,--as-needed linker flag.
 
- -- Debian Janitor <janitor@jelmer.uk>  Wed, 20 Oct 2021 09:31:36 -0000
+ -- Jelmer Vernooĳ <jelmer@debian.org>  Wed, 20 Oct 2021 09:31:36 -0000
 
 anacron (2.3-31) unstable; urgency=medium
 
