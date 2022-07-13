@@ -2,9 +2,9 @@ Source: anacron
 Section: admin
 Priority: optional
 Build-Depends:
- debhelper-compat (= 13),
-Maintainer: Debian QA Group <packages@qa.debian.org>
-Standards-Version: 4.2.1
+ debhelper-compat (= 13)
+Maintainer: Lance Lin <LQi254@protonmail.com>
+Standards-Version: 4.6.1
 Rules-Requires-Root: no
 Homepage: http://sourceforge.net/projects/anacron/
 Vcs-Git: https://salsa.debian.org/debian/anacron.git
@@ -13,7 +13,6 @@ Vcs-Browser: https://salsa.debian.org/debian/anacron
 Package: anacron
 Architecture: any
 Depends:
- debianutils,
  lsb-base,
  ${misc:Depends},
  ${shlibs:Depends}
