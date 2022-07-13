@@ -1,3 +1,12 @@
+anacron (2.3-33) unstable; urgency=medium
+
+  * d/anacron.postrm: Add cleanup for dangling symlinks (Closes: #993348)
+  * d/control: Update maintainer (Closes: #897138)
+  * d/control: Bump standards version to 4.6.1
+  * d/copyright: Updated copyright to DEP5 standard
+
+ -- Lance Lin <LQi254@protonmail.com>  Fri, 08 Jul 2022 19:00:22 +0700
+
 anacron (2.3-32) unstable; urgency=medium
 
   * QA upload.
