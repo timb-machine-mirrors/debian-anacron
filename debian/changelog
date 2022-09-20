@@ -1,9 +1,15 @@
+anacron (2.3-35) unstable; urgency=medium
+
+  * d/anacron.postrm: delete removal of symlinks (Closes: #1019554)
+
+ -- Lance Lin <lqii254@protonmail.com>  Tue, 20 Sep 2022 20:15:22 +0700
+
 anacron (2.3-34) unstable; urgency=medium
 
   [ Melvin Vermeeren ]
   * d/anacron.service: add TimeoutStopSec=infinity (Closes: #915379)
 
- -- Lance Lin <LQi254@protonmail.com>  Thu, 25 Aug 2022 20:19:37 +0700
+ -- Lance Lin <lqi254@protonmail.com>  Thu, 25 Aug 2022 20:19:37 +0700
  
 anacron (2.3-33) unstable; urgency=medium
 

@@ -8,13 +8,4 @@ if [ "$1" = "purge" ]; then
 	rm -rf /var/spool/anacron
 fi
 
-# Close bug #993348, remove dangling symlinks if they exist
-if [ -f /etc/systemd/system/multi-user.target.wants/anacron.service ]; then
-	rm /etc/systemd/system/multi-user.target.wants/anacron.service
-fi
-
-if [ -f /etc/systemd/system/timers.target.wants/anacron.timer ]; then
-	rm /etc/systemd/system/timers.target.wants/anacron.timer
-fi
-
 #DEBHELPER#
