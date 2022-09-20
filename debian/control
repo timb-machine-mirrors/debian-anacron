@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Build-Depends:
  debhelper-compat (= 13)
-Maintainer: Lance Lin <LQi254@protonmail.com>
+Maintainer: Lance Lin <lqi254@protonmail.com>
 Standards-Version: 4.6.1
 Rules-Requires-Root: no
 Homepage: http://sourceforge.net/projects/anacron/
