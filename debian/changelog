@@ -1,3 +1,11 @@
+anacron (2.3-37) unstable; urgency=medium
+
+  * anacron.8: Update manpage
+    + Specify crontab for MAILTO variable (Closes: #1031774)
+    + Fix formatting (Closes: #964504)
+
+ -- Lance Lin <lq27267@gmail.com>  Wed, 05 Jul 2023 21:59:27 +0700
+
 anacron (2.3-36) unstable; urgency=medium
 
   [ Debian Janitor ]
