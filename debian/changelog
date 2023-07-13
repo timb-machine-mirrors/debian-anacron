@@ -1,3 +1,10 @@
+anacron (2.3-38) unstable; urgency=medium
+
+  * anacron.8: Editorial fixes (Closes: #1040885)
+  * anacrontab.5: Editorial fixes (Closes: #1040887)
+
+ -- Lance Lin <lq27267@gmail.com>  Thu, 13 Jul 2023 22:21:18 +0700
+
 anacron (2.3-37) unstable; urgency=medium
 
   * anacron.8: Update manpage
