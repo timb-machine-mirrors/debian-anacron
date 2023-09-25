@@ -1,3 +1,10 @@
+anacron (2.3-38.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Let dh_installsystemd install anacron.timer. (Closes: #1052637)
+
+ -- Helmut Grohne <helmut@subdivi.de>  Mon, 25 Sep 2023 15:47:01 +0200
+
 anacron (2.3-38) unstable; urgency=medium
 
   * anacron.8: Editorial fixes (Closes: #1040885)
