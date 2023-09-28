@@ -13,7 +13,6 @@ Vcs-Browser: https://salsa.debian.org/debian/anacron
 Package: anacron
 Architecture: any
 Depends:
- lsb-base,
  ${misc:Depends},
  ${shlibs:Depends}
 Recommends:

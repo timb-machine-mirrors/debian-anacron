@@ -1,3 +1,9 @@
+anacron (2.3-39) unstable; urgency=medium
+
+  * d/control: Remove dependency on lsb-base
+
+ -- Lance Lin <lq27267@gmail.com>  Thu, 28 Sep 2023 20:44:47 +0700
+
 anacron (2.3-38.1) unstable; urgency=medium
 
   * Non-maintainer upload.
