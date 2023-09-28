@@ -1,6 +1,9 @@
 anacron (2.3-39) unstable; urgency=medium
 
   * d/control: Remove dependency on lsb-base
+  * d/patches/0001-Fix-typo-in-log-message-ststus-status.patch:
+    + Merge with single-debian-patch
+    + runjob.c: Fix typo in log message, ststus to status (Closes: #987153)
 
  -- Lance Lin <lq27267@gmail.com>  Thu, 28 Sep 2023 20:44:47 +0700
 
