@@ -6,6 +6,7 @@ anacron (2.3-40) UNRELEASED; urgency=medium
   [ Lance Lin ]
   * d/README.debian, README: Mention @yearly period_name in documentation
   * d/anacrontab: Add @yearly to default anacrontab
+  * d/anacron.0anacron.cron.yearly: Install yearly anacron job
 
  -- Lance Lin <lq27267@gmail.com>  Tue, 26 Mar 2024 19:32:58 +0700
 
