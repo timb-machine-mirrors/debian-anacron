@@ -1,4 +1,4 @@
-anacron (2.3-40) UNRELEASED; urgency=medium
+anacron (2.3-40) unstable; urgency=medium
 
   [ наб <nabijaczleweli@nabijaczleweli.xyz> ]
   * anacrontab.5: Mention @yearly period_name (Closes: #1067752)
@@ -12,7 +12,7 @@ anacron (2.3-40) UNRELEASED; urgency=medium
   * d/s/local-patch-header: Set Forwarded to not-needed, since upstream
     is no longer maintained
 
- -- Lance Lin <lq27267@gmail.com>  Tue, 26 Mar 2024 19:32:58 +0700
+ -- Lance Lin <lq27267@gmail.com>  Tue, 26 Mar 2024 21:07:54 +0700
 
 anacron (2.3-39) unstable; urgency=medium
 
