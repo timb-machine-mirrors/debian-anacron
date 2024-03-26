@@ -4,7 +4,8 @@ anacron (2.3-40) UNRELEASED; urgency=medium
   * anacrontab.5: Mention @yearly period_name (Closes: #1067752)
 
   [ Lance Lin ]
-  * d/README.debian, README: Mention @yearly period_name in documentation
+  * d/control, d/README.debian, README: Mention yearly period scheduling
+    in documentation
   * d/anacrontab: Add @yearly to default anacrontab
   * d/anacron.0anacron.cron.yearly: Install yearly anacron job
   * d/copyright: Add myself to debian/* copyright for 2024
