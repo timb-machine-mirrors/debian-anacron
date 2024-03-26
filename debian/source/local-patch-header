@@ -1,5 +1,6 @@
 Subject: collected Debian patches for anacron package
 Author: Peter Eisentraut <petere@debian.org>
+Forwarded: not-needed
 
 The packaging for anacron is maintained in Git.  This makes it complex to
 separate the changes into individual patches.  They are therefore all
