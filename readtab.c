@@ -191,9 +191,8 @@ register_period_job(const char *periods, const char *delays,
 {
     int delay;
     job_rec *jr;
-    int period_len, ident_len, command_len;
+    int ident_len, command_len;
 
-    period_len = strlen(periods);
     ident_len = strlen(ident);
     command_len = strlen(command);
     jobs_read++;
@@ -303,7 +302,7 @@ read_tab(int cwd)
     jobs_read = 0;
     line_num = 0;
     /* Open the anacrontab file */
-    fchdir (cwd);
+    if (fchdir (cwd)) die_e("Can't fchdir to %s", cwd);
     tab = fopen(anacrontab, "r");
     if (chdir(spooldir)) die_e("Can't chdir to %s", spooldir);
 
