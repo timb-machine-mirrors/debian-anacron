@@ -1,4 +1,4 @@
-anacron (2.3-41) UNRELEASED; urgency=medium
+anacron (2.3-41) unstable; urgency=medium
 
   * d/control: Update standards version to 4.7.0
   * log.c: Fix conflicting types for built-in function 'log'
@@ -7,7 +7,7 @@ anacron (2.3-41) UNRELEASED; urgency=medium
   * runjob.c: Remove const for 'putenv' argument, remove unused
     variable 'int r', and replace 'tempnam' usage with 'mkstemp'
 
- -- Lance Lin <lq27267@gmail.com>  Tue, 24 Dec 2024 21:31:17 +0700
+ -- Lance Lin <lq27267@gmail.com>  Tue, 24 Dec 2024 21:37:51 +0700
 
 anacron (2.3-40) unstable; urgency=medium
 
