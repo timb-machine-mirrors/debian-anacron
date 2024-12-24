@@ -4,6 +4,8 @@ anacron (2.3-41) UNRELEASED; urgency=medium
   * log.c: Fix conflicting types for built-in function 'log'
   * readtab.c: Remove set but unused 'period_len' and check
     return value of 'fchdir'
+  * runjob.c: Remove const for 'putenv' argument, remove unused
+    variable 'int r', and replace 'tempnam' usage with 'mkstemp'
 
  -- Lance Lin <lq27267@gmail.com>  Tue, 24 Dec 2024 21:31:17 +0700
 

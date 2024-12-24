@@ -40,25 +40,18 @@ temp_file()
 /* Open a temporary file and return its file descriptor */
 {
     const int max_retries = 50;
-    char *name;
+    char template[] = "/tmp/anacron-XXXXXX";
     int fd, i;
 
     i = 0;
-    name = NULL;
     do
     {
 	i++;
-	free(name);
-	name = tempnam(NULL, NULL);
-	if (name == NULL) die("Can't find a unique temporary filename");
-	fd = open(name, O_RDWR | O_CREAT | O_EXCL | O_APPEND,
-		  S_IRUSR | S_IWUSR);
+	fd = mkstemp(template);
 	/* I'm not sure we actually need to be so persistent here */
-    } while (fd == -1 && errno == EEXIST && i < max_retries);
+    } while (fd == -1 && i < max_retries);
     
-    if (fd == -1) die_e("Can't open temporary file");
-    if (unlink(name)) die_e("Can't unlink temporary file");
-    free(name);
+    if (fd == -1) die_e("Failed to create and open unique temporary filename");
     fcntl(fd, F_SETFD, 1);    /* set close-on-exec flag */
     return fd;
 }
@@ -84,7 +77,7 @@ username()
 }
 
 static void
-xputenv(const char *s)
+xputenv(char *s)
 {
     if (putenv(s)) die_e("Can't set the environment");
 }
@@ -153,7 +146,6 @@ launch_mailer(job_rec *jr)
 {
     pid_t pid;
     struct stat buf;
-    int r;
 
     /* Check that we have a way of sending mail. */
     if(stat(SENDMAIL, &buf))
