@@ -1,3 +1,9 @@
+anacron (2.3-42) UNRELEASED; urgency=medium
+
+  * main.c: Fix FTBFS with GCC-15
+
+ -- Lance Lin <lq27267@gmail.com>  Tue, 25 Feb 2025 19:26:40 +0700
+
 anacron (2.3-41) unstable; urgency=medium
 
   * d/control: Update standards version to 4.7.0
