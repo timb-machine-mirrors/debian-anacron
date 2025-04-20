@@ -59,6 +59,7 @@ struct job_rec1 {
    char *ident;
    char *command;
    char *mailto;
+   char *temp_file_path;
 
    int tab_line;
    int arg_num;
