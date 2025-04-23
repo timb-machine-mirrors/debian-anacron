@@ -1,3 +1,10 @@
+anacron (2.3-43) UNRELEASED; urgency=medium
+
+  [Christian Goeschel Ndjomouo]
+  * global.h, runjob.c: Clean up temporary files (Closes: #1092269)
+
+ -- Lance Lin <lq27267@gmail.com>  Wed, 23 Apr 2025 20:47:24 +0700
+
 anacron (2.3-42) unstable; urgency=medium
 
   * main.c: Fix FTBFS with GCC-15
