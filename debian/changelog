@@ -7,6 +7,7 @@ anacron (2.3-43) UNRELEASED; urgency=medium
   * d/copyright: Update for debian/* copyright to include 2025
   * d/source/local-patch-header: Add Last-Update field for latest
     updates to single-debian-patch
+  * d/control: Update standards version to 4.7.2
 
  -- Lance Lin <lq27267@gmail.com>  Wed, 23 Apr 2025 20:47:24 +0700
 
