@@ -9,7 +9,10 @@ anacron (2.3-43) UNRELEASED; urgency=medium
     updates to single-debian-patch
   * d/control: Update standards version to 4.7.2
 
- -- Lance Lin <lq27267@gmail.com>  Wed, 23 Apr 2025 20:47:24 +0700
+  [ наб ]
+  * d/cron.d: move [ -x test into if so it doesn't fail the job if it fails (Closes: #1106000)
+
+ -- наб <nabijaczleweli@nabijaczleweli.xyz>  Sun, 18 May 2025 21:31:24 +0200
 
 anacron (2.3-42) unstable; urgency=medium
 
