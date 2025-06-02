@@ -3,14 +3,9 @@ anacron (2.3-43) UNRELEASED; urgency=medium
   [ Christian Goeschel Ndjomouo ]
   * global.h, runjob.c: Clean up temporary files (Closes: #1092269)
 
-  [ Lance Lin ]
-  * d/copyright: Update for debian/* copyright to include 2025
-  * d/source/local-patch-header: Add Last-Update field for latest
-    updates to single-debian-patch
-  * d/control: Update standards version to 4.7.2
-
   [ наб ]
-  * d/cron.d: move [ -x test into if so it doesn't fail the job if it fails (Closes: #1106000)
+  * d/cron.d: move [ -x test into if so it doesn't fail the job if it
+    fails (Closes: #1106000)
 
  -- наб <nabijaczleweli@nabijaczleweli.xyz>  Sun, 18 May 2025 21:31:24 +0200
 
