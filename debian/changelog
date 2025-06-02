@@ -1,4 +1,4 @@
-anacron (2.3-43) UNRELEASED; urgency=medium
+anacron (2.3-43) unstable; urgency=medium
 
   [ Christian Goeschel Ndjomouo ]
   * global.h, runjob.c: Clean up temporary files (Closes: #1092269)
@@ -7,7 +7,7 @@ anacron (2.3-43) UNRELEASED; urgency=medium
   * d/cron.d: move [ -x test into if so it doesn't fail the job if it
     fails (Closes: #1106000)
 
- -- наб <nabijaczleweli@nabijaczleweli.xyz>  Sun, 18 May 2025 21:31:24 +0200
+ -- Lance Lin <lq27267@gmail.com>  Mon, 02 Jun 2025 18:08:43 +0700
 
 anacron (2.3-42) unstable; urgency=medium
 
