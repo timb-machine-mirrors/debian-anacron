@@ -4,6 +4,7 @@ anacron (2.3-44) UNRELEASED; urgency=medium
   * d/source/local-patch-header: Add Last-Update field for latest
     updates to single-debian-patch
   * d/control: Update standards version to 4.7.2
+  * readtab.c, lock.c: Support @daily and @weekly symbols (Closes: #920181)
 
  -- Lance Lin <lq27267@gmail.com>  Mon, 02 Jun 2025 18:34:51 +0700
 

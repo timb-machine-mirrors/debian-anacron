@@ -209,6 +209,10 @@ register_period_job(const char *periods, const char *delays,
 	jr->named_period = 1;
     } else if (!strncmp("@yearly", periods, 7)) {
 	jr->named_period = 2;
+    } else if (!strncmp("@weekly", periods, 7)) {
+	jr->named_period = 3;
+    } else if (!strncmp("@daily", periods, 7)) {
+	jr->named_period = 4;
     } else {
 	complain("%s: Unknown named period on line %d, skipping",
 		 anacrontab, line_num);

@@ -130,6 +130,14 @@ consider_job(job_rec *jr)
 		    period = days_last_year ();
 		    bypass = days_this_year ();
 		    break;
+        case 3:
+            period = 7;
+            bypass = 7;
+            break;
+        case 4:
+            period = 1;
+            bypass = 1;
+            break;
 		default:
 		    die ("Unknown named period for %s (%d)", jr->ident, jr->named_period);
 	    }
