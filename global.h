@@ -82,7 +82,7 @@ extern char *anacrontab;
 extern char *spooldir;
 extern int old_umask;
 extern sigset_t old_sigmask;
-extern int serialize,force,update_only,now,no_daemon,quiet,testing_only;
+extern int serialize,force,update_only,now,no_daemon,quiet,testing_only,list_only;
 extern int day_now;
 extern int year,month,day_of_month;
 extern int in_background;
@@ -131,6 +131,7 @@ void xcloselog();
 /* readtab.c */
 void read_tab(int cwd);
 void arrange_jobs();
+void list_obsolete_jobs();
 
 /* lock.c */
 int consider_job(job_rec *jr);

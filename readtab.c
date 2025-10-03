@@ -35,6 +35,9 @@
 #include <fnmatch.h>
 #include <unistd.h>
 #include <signal.h>
+#include <dirent.h>
+#include <errno.h>
+#include <sys/stat.h>
 #include "global.h"
 #include "matchrx.h"
 
@@ -351,7 +354,7 @@ arrange_jobs()
     njobs = 0;
     while (j != NULL)
     {
-	if (j->arg_num != -1 && (update_only || testing_only || consider_job(j)))
+	if (j->arg_num != -1 && (update_only || testing_only || list_only || consider_job(j)))
 	{
 	    njobs++;
 	    obstack_grow(&tab_o, &j, sizeof(j));
@@ -363,4 +366,52 @@ arrange_jobs()
     /* sort the jobs */
     qsort(job_array, njobs, sizeof(*job_array),
 	  (int (*)(const void *, const void *))execution_order);
+}
+
+static int
+ident_order(const job_rec **job1, const job_rec **job2)
+{
+    int d;
+
+    d = strcmp((*job1)->ident, (*job2)->ident);
+    return d;
+}
+
+void
+list_obsolete_jobs()
+{
+    DIR *dir;
+    struct dirent *ent;
+    struct stat statbuf;
+    job_rec key;
+    job_rec *keyp;
+    job_rec *res;
+
+    /* sort the jobs */
+    qsort(job_array, njobs, sizeof(*job_array),
+        (int (*)(const void *, const void *))ident_order);
+
+    dir = opendir(spooldir);
+    if (!dir) die_e("Can't opendir %s", spooldir);
+
+    errno = 0;
+    keyp = &key;
+    while ((ent = readdir(dir)) != NULL)
+    {
+    if (stat(ent->d_name, &statbuf))
+    {
+    complain_e("Can't stat %s", ent->d_name);
+    errno = 0;
+    continue;
+    }
+    if (!S_ISREG(statbuf.st_mode)) continue;
+
+    key.ident = ent->d_name;
+    res = bsearch(&keyp, job_array, njobs, sizeof(*job_array),
+        (int (*)(const void *, const void *))ident_order);
+    if (!res) puts(ent->d_name);
+    }
+    if (errno) die_e("Error reading %s", spooldir);
+
+    closedir(dir);
 }

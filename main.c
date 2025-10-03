@@ -34,6 +34,7 @@
 #include <stdlib.h> /* for exit() */
 #include <langinfo.h>
 #include <locale.h>
+#include <getopt.h>
 #include "global.h"
 #include "gregor.h"
 
@@ -45,7 +46,7 @@ char *program_name;
 char *anacrontab;
 char *spooldir;
 int serialize, force, update_only, now,
-    no_daemon, quiet, testing_only;            /* command-line options */
+    no_daemon, quiet, testing_only, list_only; /* command-line options */
 char **args;                       /* vector of "job" command-line arguments */
 int nargs;                                     /* number of these */
 char *defarg = "*";
@@ -81,6 +82,7 @@ print_usage()
 	   "        anacron [-S spooldir] -u [job] ...\n"
 	   "        anacron [-V|-h]\n"
 	   "        anacron -T [-t anacrontab]\n"
+	   "        anacron --list-obsolete-timestamp-files [-t anacrontab] [-S spooldir]\n"
 	   "\n"
 	   " -s  Serialize execution of jobs\n"
 	   " -f  Force execution of jobs, even before their time\n"
@@ -93,6 +95,8 @@ print_usage()
 	   " -h  Print this message\n"
 	   " -T  Test an anacrontab\n"
 	   " -S  Select a different spool directory\n"
+	   " -l, --list-obsolete-timestamp-files\n"
+	   "     List obsolete timestamp files relative to anacrontab and spooldir\n"
 	   "\n"
 	   "See the manpage for more details.\n"
 	   "\n");
@@ -102,11 +106,16 @@ static void
 parse_opts(int argc, char *argv[])
 /* Parse command-line options */
 {
+    struct option longopts[] =
+    {
+        {"list-obsolete-timestamp-files", no_argument, NULL, 'l'},
+        {NULL, 0, NULL, 0}
+    };
     int opt;
 
-    quiet = no_daemon = serialize = force = update_only = now = 0;
+    quiet = no_daemon = serialize = force = update_only = now = list_only = 0;
     opterr = 0;
-    while ((opt = getopt(argc, argv, "sfundqt:TS:Vh")) != EOF)
+    while ((opt = getopt_long(argc, argv, "sfundqt:TS:Vhl", longopts, NULL)) != EOF)
     {
 	switch (opt)
 	{
@@ -143,6 +152,9 @@ parse_opts(int argc, char *argv[])
 	case 'h':
 	    print_usage();
 	    exit(0);
+	case 'l':
+	    list_only = 1;
+	    break;
 	case '?':
 	    fprintf(stderr, "%s: invalid option: %c\n",
 		    program_name, optopt);
@@ -368,7 +380,7 @@ record_start_time()
     day_of_month = tm_now->tm_mday;
     day_now = day_num(year, month, day_of_month);
     if (day_now == -1) die("Invalid date (this is really embarrassing)");
-    if (!update_only && !testing_only)
+    if (!update_only && !testing_only && !list_only)
 	explain("Anacron " RELEASE " started on %04d-%02d-%02d",
 		year, month, day_of_month);
 }
@@ -477,7 +489,7 @@ main(int argc, char *argv[])
     if (fclose(stdin)) die_e("Can't close stdin");
     xopen(0, "/dev/null", O_RDONLY);
 
-    if (!no_daemon && !testing_only)
+    if (!no_daemon && !testing_only && !list_only)
 	go_background();
     else
 	primary_pid = getpid();
@@ -486,6 +498,12 @@ main(int argc, char *argv[])
     read_tab(cwd);
     close(cwd);
     arrange_jobs();
+
+    if (list_only)
+    {
+    list_obsolete_jobs();
+    exit(0);
+    }
 
     if (testing_only)
     {
