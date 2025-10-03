@@ -1,4 +1,4 @@
-.TH ANACRON 8 2018-11-30 "The Debian Project" "Anacron Users' Manual"
+.TH ANACRON 8 2025-10-03 "The Debian Project" "Anacron Users' Manual"
 .SH NAME
 anacron \- runs commands periodically
 .SH SYNOPSIS
@@ -10,6 +10,8 @@ anacron \- runs commands periodically
 .B anacron \fR[\fB\-V\fR|\fB\-h\fR]
 .br
 .B anacron \-T [\fB\-t anacrontab\fR]
+.br
+.B anacron \-\-list\-obsolete\-timestamp\-files [\fB\-t anacrontab\fR]  [\fB\-S spooldir\fR]
 .SH DESCRIPTION
 Anacron can be used to execute commands periodically, with a frequency
 specified in days.\&
@@ -114,6 +116,9 @@ Valid anacrontabs will return 0.\&
 .B \-S spooldir
 Use the specified spooldir to store timestamps in.\&
 This option is required for users who wish to run anacron themselves.\&
+.TP
+.B \-l, \-\-list\-obsolete\-timestamp\-files
+Print obsolete timestamp files relative to anacrontab and spooldir.\&
 .TP
 .B \-V
 Print version information, and exit.\&

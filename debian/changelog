@@ -7,6 +7,7 @@ anacron (2.3-44) UNRELEASED; urgency=medium
   * readtab.c, lock.c: Support @daily and @weekly symbols (Closes: #920181)
   * global.h, main.c, readtab.c: Add option to list obsolete timestamp files
     for an anacrontab file and spool directory respectively (See #870881)
+  * anacrontab.5, anacron.8: Update manpages
 
  -- Lance Lin <lq27267@gmail.com>  Mon, 02 Jun 2025 18:34:51 +0700
 
