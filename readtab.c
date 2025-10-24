@@ -391,7 +391,7 @@ list_obsolete_jobs()
     qsort(job_array, njobs, sizeof(*job_array),
         (int (*)(const void *, const void *))ident_order);
 
-    dir = opendir(spooldir);
+    dir = opendir(".");
     if (!dir) die_e("Can't opendir %s", spooldir);
 
     errno = 0;
