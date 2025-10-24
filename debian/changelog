@@ -1,6 +1,7 @@
 anacron (2.3-45) UNRELEASED; urgency=medium
 
   * d/salsa-ci.yml: Enable salsa pipeline for autopkgtest
+  * d/tests: Add autopkgtest
 
  -- Lance Lin <lq27267@gmail.com>  Thu, 23 Oct 2025 20:11:50 +0700
 
