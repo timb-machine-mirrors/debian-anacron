@@ -4,6 +4,8 @@ anacron (2.3-45) UNRELEASED; urgency=medium
   * d/tests: Add autopkgtest
   * readtab.c: Fix opened directory for #870881
   * matchrx.c: Free allocated memory before return to fix memory leaks
+  * readtab.c: Free allocated memory and return to avoid running jobs
+    with unknown period names (See #920181)
 
  -- Lance Lin <lq27267@gmail.com>  Thu, 23 Oct 2025 20:11:50 +0700
 

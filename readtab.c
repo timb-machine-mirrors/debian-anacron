@@ -219,6 +219,8 @@ register_period_job(const char *periods, const char *delays,
     } else {
 	complain("%s: Unknown named period on line %d, skipping",
 		 anacrontab, line_num);
+	obstack_free(&tab_o, jr);
+	return;
     }
     jr->period = 0;
     jr->delay = delay;
