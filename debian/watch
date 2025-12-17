@@ -1,2 +1,3 @@
-version=4
-https://sf.net/anacron/anacron-(.+)\.tar\.gz  debian  uupdate
+Version: 5
+Source: https://sf.net/@PACKAGE@/
+Matching-Pattern: @PACKAGE@-@ANY_VERSION@@ARCHIVE_EXT@
