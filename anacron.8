@@ -3,13 +3,15 @@
 anacron \- runs commands periodically
 .SH SYNOPSIS
 .B anacron \fR[\fB\-s\fR] [\fB\-f\fR] [\fB\-n\fR] [\fB\-d\fR] [\fB\-q\fR]
-[\fB\-t anacrontab\fR] [\fB\-S spooldir\fR] [\fIjob\fR] ...
+[\fB\-v\fR] [\fB\-Q\fR] [\fB\-t anacrontab\fR] [\fB\-S spooldir\fR] [\fIjob\fR] ...
 .br
 .B anacron [\fB\-S spooldir\fR] \-u [\fB\-t anacrontab\fR] \fR[\fIjob\fR] ...
 .br
 .B anacron \fR[\fB\-V\fR|\fB\-h\fR]
 .br
 .B anacron \-T [\fB\-t anacrontab\fR]
+.br
+.B anacron \-H file
 .br
 .B anacron \-\-list\-obsolete\-timestamp\-files [\fB\-t anacrontab\fR]  [\fB\-S spooldir\fR]
 .SH DESCRIPTION
@@ -103,6 +105,12 @@ The output of jobs is mailed as usual.\&
 Suppress messages to standard error.\&
 Only applicable with \fB\-d\fR.\&
 .TP
+.B \-v
+Enable verbose logging for debugging.\&
+.TP
+.B \-Q
+Enable quiet syslog.\&
+.TP
 .B \-t anacrontab
 Use specified anacrontab, rather than the default.\&
 .TP
@@ -119,6 +127,9 @@ This option is required for users who wish to run anacron themselves.\&
 .TP
 .B \-l, \-\-list\-obsolete\-timestamp\-files
 Print obsolete timestamp files relative to anacrontab and spooldir.\&
+.TP
+.B \-H
+Print Base64 encoded hash of file for job in anacrontab, and exit.\&
 .TP
 .B \-V
 Print version information, and exit.\&
