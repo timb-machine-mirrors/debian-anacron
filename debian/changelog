@@ -1,3 +1,10 @@
+anacron (2.3-46) UNRELEASED; urgency=medium
+
+  [ Henri P ]
+  * Add support for checking scripts (Closes: #1120956)
+
+ -- Lance Lin <lq27267@gmail.com>  Wed, 17 Dec 2025 20:58:17 +0700
+
 anacron (2.3-45) unstable; urgency=medium
 
   * d/salsa-ci.yml: Enable salsa pipeline for autopkgtest
