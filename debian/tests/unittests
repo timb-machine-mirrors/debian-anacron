@@ -13,8 +13,14 @@ cp debian/anacrontab $AUTOPKGTEST_TMP/anacrontab.new
 
 cd $AUTOPKGTEST_TMP
 
-mkdir spool.new
-mkdir job_output
+mkdir $AUTOPKGTEST_TMP/spool.new
+mkdir $AUTOPKGTEST_TMP/job_output
+
+# number of jobs in new spool and anacrontab
+num_new_jobs=5
+
+# number of jobs in old and new spool and anacrontab
+num_jobs_all=9
 
 # generate "old" spool timestamps
 function set_spool
@@ -23,21 +29,44 @@ function set_spool
     date -d "-7days" +"%Y%m%d" > spool.new/test.weekly
     date -d "-31days" +"%Y%m%d" > spool.new/test.monthly
     date -d "-1year" +"%Y%m%d" > spool.new/test.yearly
+    date -d "yesterday" +"%Y%m%d" > spool.new/hash-test.daily
 }
 
 set_spool
 
-# generate anacrontab jobs
-echo -e "@daily\t1\ttest.daily\techo \"\`date\` daily\" > $AUTOPKGTEST_TMP/job_output/test.daily" >> $AUTOPKGTEST_TMP/anacrontab.new
-echo -e "@weekly\t1\ttest.weekly\techo \"\`date\` weekly\" > $AUTOPKGTEST_TMP/job_output/test.weekly" >> $AUTOPKGTEST_TMP/anacrontab.new
-echo -e "@monthly\t1\ttest.monthly\techo \"\`date\` monthly\" > $AUTOPKGTEST_TMP/job_output/test.monthly" >> $AUTOPKGTEST_TMP/anacrontab.new
-echo -e "@yearly\t1\ttest.yearly\techo \"\`date\` yearly\" > $AUTOPKGTEST_TMP/job_output/test.yearly" >> $AUTOPKGTEST_TMP/anacrontab.new
+# return code for unittests
+ret=0
+
+function ret_fail
+{
+    ret=1
+    echo -e " FAIL"
+}
+
+# generate test file
+echo "#!/bin/bash" >> $AUTOPKGTEST_TMP/test.sh
+echo "echo \"\`date\` \$1\" > $AUTOPKGTEST_TMP/job_output/\$2" >> $AUTOPKGTEST_TMP/test.sh
+chmod 755 $AUTOPKGTEST_TMP/test.sh
 
 # print version
 anacron -V
 
 # print help message
 anacron -h
+
+# print hash of script
+hash=$(anacron -H $AUTOPKGTEST_TMP/test.sh)
+echo "$hash"
+
+# save hash for anacrontab daily job
+hash=$(echo -e $hash | sed 's/Hash for anacrontab\: //g')
+
+# generate anacrontab jobs
+echo -e "@daily\t1\ttest.daily\t$AUTOPKGTEST_TMP/test.sh daily test.daily" >> $AUTOPKGTEST_TMP/anacrontab.new
+echo -e "@weekly\t1\ttest.weekly\t$AUTOPKGTEST_TMP/test.sh weekly test.weekly" >> $AUTOPKGTEST_TMP/anacrontab.new
+echo -e "@monthly\t1\ttest.monthly\t$AUTOPKGTEST_TMP/test.sh monthly test.monthly" >> $AUTOPKGTEST_TMP/anacrontab.new
+echo -e "@yearly\t1\ttest.yearly\t$AUTOPKGTEST_TMP/test.sh yearly test.yearly" >> $AUTOPKGTEST_TMP/anacrontab.new
+echo -e "@daily\t1\thash-test.daily/$hash\t$AUTOPKGTEST_TMP/test.sh hash-daily hash-test.daily" >> $AUTOPKGTEST_TMP/anacrontab.new
 
 for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new; do
 
@@ -48,15 +77,15 @@ for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new
         # check anacrontab is valid
         echo -e "check anacrontab is valid...\c"
         anacron -T -t $anacrontab
-        if [ "$?" == 0 ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+        if [ "$?" == 0 ] ; then echo -e " PASS"; else ret_fail; fi
 
         # check obsolete jobs are displayed
         echo -e "check obsolete jobs are displayed...\c"
         result=$(anacron --list-obsolete-timestamp-files -S $spooldir -t $anacrontab)
         if [[ "$anacrontab" == "/etc/anacrontab" && "$spooldir" != "/var/spool/anacron" ]] ; then
-            if [ "$result" != "" ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+            if [ "$result" != "" ] ; then echo -e " PASS"; else ret_fail; fi
         else
-            if [ "$result" == "" ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+            if [ "$result" == "" ] ; then echo -e " PASS"; else ret_fail; fi
         fi
 
         # check jobs run (except default)
@@ -66,7 +95,7 @@ for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new
                 anacron -S $spooldir -t $anacrontab
                 sleep 65
                 result_length=$(cat $AUTOPKGTEST_TMP/job_output/* | wc -l)
-                if [ "$result_length" == 4 ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+                if [ "$result_length" == $num_new_jobs ] ; then echo -e " PASS"; else ret_fail; fi
 
                 rm $AUTOPKGTEST_TMP/job_output/*
                 set_spool
@@ -76,7 +105,7 @@ for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new
                 anacron -n -S $spooldir -t $anacrontab
                 sleep 5
                 result_length=$(cat $AUTOPKGTEST_TMP/job_output/* | wc -l)
-                if [ "$result_length" == 4 ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+                if [ "$result_length" == $num_new_jobs ] ; then echo -e " PASS"; else ret_fail; fi
 
                 rm $AUTOPKGTEST_TMP/job_output/*
                 set_spool
@@ -86,15 +115,20 @@ for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new
                 anacron -u -S $spooldir -t $anacrontab
                 sleep 5
                 result_length=$(grep -r "`date +\"%Y%m%d\"`" $spooldir | wc -l)
-                if [ "$result_length" == 8 ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+                if [ "$result_length" == $num_jobs_all ] ; then echo -e " PASS"; else ret_fail; fi
 
                 # check forcing jobs to run
                 echo -e "check forcing jobs to run...\c"
                 anacron -f -S $spooldir -t $anacrontab
                 sleep 65
                 result_length=$(cat $AUTOPKGTEST_TMP/job_output/* | wc -l)
-                if [ "$result_length" == 4 ] ; then echo -e " PASS"; else echo -e " FAIL"; fi
+                if [ "$result_length" == $num_new_jobs ] ; then echo -e " PASS"; else ret_fail; fi
+
+                rm $AUTOPKGTEST_TMP/job_output/*
+                set_spool
             fi
         fi
     done
 done
+
+exit $ret
