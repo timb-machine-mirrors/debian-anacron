@@ -3,6 +3,7 @@ anacron (2.3-47) UNRELEASED; urgency=medium
   * d/control: Update standards version to 4.7.3
   * d/copyright: Update year for debian files to include 2026
   * global.h: Fix hurd build failures
+  * anacron.8, anacrontab.5: Update date for last update
 
  -- Lance Lin <lq27267@gmail.com>  Tue, 06 Jan 2026 20:03:01 +0700
 
