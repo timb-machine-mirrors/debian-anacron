@@ -1,3 +1,9 @@
+anacron (2.3-47) UNRELEASED; urgency=medium
+
+  * d/control: Update standards version to 4.7.3
+
+ -- Lance Lin <lq27267@gmail.com>  Tue, 06 Jan 2026 20:03:01 +0700
+
 anacron (2.3-46) unstable; urgency=medium
 
   [ Henri P ]
