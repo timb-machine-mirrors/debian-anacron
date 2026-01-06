@@ -48,6 +48,10 @@
 #include "sha256.h"
 #include "base64.h"
 
+#ifndef PATH_MAX
+  #define PATH_MAX 4096
+#endif
+
 #define DEFAULT_SIZE 4096
 
 #define MIN_HASH_INFO (HASH_SIZE + sizeof(uint64_t) + 1)
