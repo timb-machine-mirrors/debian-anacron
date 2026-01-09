@@ -3,6 +3,9 @@ anacron (2.3-48) UNRELEASED; urgency=medium
   [ Harald Dunkel ]
   * d/anacron.service: Add Type=oneshot (Closes: #1125004)
 
+  [ Lance Lin ]
+  * d/control: Remove redundant priority optional field
+
  -- Lance Lin <lq27267@gmail.com>  Fri, 09 Jan 2026 22:27:23 +0700
 
 anacron (2.3-47) unstable; urgency=medium
