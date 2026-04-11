@@ -5,6 +5,7 @@ anacron (2.3-48) UNRELEASED; urgency=medium
 
   [ Lance Lin ]
   * d/control: Remove redundant priority optional field
+  * d/control: Update standards version to 4.7.4
 
  -- Lance Lin <lq27267@gmail.com>  Fri, 09 Jan 2026 22:27:23 +0700
 
