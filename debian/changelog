@@ -1,3 +1,11 @@
+anacron (2.3-50) unstable; urgency=medium
+
+  * Upload to unstable: Removal of Type=oneshot in the service file
+    fixes hanging on upgrades, which was starting jobs scheduled to
+    be run in the foreground (Closes: #1133304)
+
+ -- Lance Lin <lq27267@gmail.com>  Tue, 14 Apr 2026 17:58:04 +0700
+
 anacron (2.3-49) experimental; urgency=medium
 
   * d/anacron.service: Remove Type=oneshot, which may be causing
