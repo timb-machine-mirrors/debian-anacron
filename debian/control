@@ -1,7 +1,7 @@
 Source: anacron
 Section: admin
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 14)
 Maintainer: Lance Lin <lq27267@gmail.com>
 Standards-Version: 4.7.4
 Homepage: http://sourceforge.net/projects/anacron/
