@@ -4,6 +4,7 @@ anacron (2.3-51) UNRELEASED; urgency=medium
   * d/control: Update debhelper compat version to 14
   * d/anacron.udev: Add udev rules for the main power supply triggering
     anacron on and off (Closes: #1148276)
+  * anacron.8, anacrontab.5: Update date for last update
 
  -- Lance Lin <lq27267@gmail.com>  Fri, 06 Nov 2026 22:49:18 +0700
 
