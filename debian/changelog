@@ -1,3 +1,9 @@
+anacron (2.3-52) unstable; urgency=medium
+
+  * d/control: Add dh-sequence-single-binary build dependency
+
+ -- Lance Lin <lq27267@gmail.com>  Thu, 19 Nov 2026 22:52:04 +0700
+
 anacron (2.3-51) experimental; urgency=medium
 
   * anacron.8, anacrontab.5: Issues in man pages (Closes: #1134934)
