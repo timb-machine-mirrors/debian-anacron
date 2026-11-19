@@ -1,6 +1,7 @@
 anacron (2.3-52) unstable; urgency=medium
 
   * d/control: Add dh-sequence-single-binary build dependency
+  * base64.c: Fix build warning for const qualifier
 
  -- Lance Lin <lq27267@gmail.com>  Thu, 19 Nov 2026 22:52:04 +0700
 
