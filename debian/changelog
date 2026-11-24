@@ -2,6 +2,7 @@ anacron (2.3-53) UNRELEASED; urgency=medium
 
   * d/rules: Manually remove new generated anacron0 from install
     to /etc/cron.d
+  * Replace d/cron.d with d/anacron.cron.d
 
  -- Lance Lin <lq27267@gmail.com>  Tue, 24 Nov 2026 21:03:25 +0700
 
