@@ -1,3 +1,10 @@
+anacron (2.3-53) UNRELEASED; urgency=medium
+
+  * d/rules: Manually remove new generated anacron0 from install
+    to /etc/cron.d
+
+ -- Lance Lin <lq27267@gmail.com>  Tue, 24 Nov 2026 21:03:25 +0700
+
 anacron (2.3-52) unstable; urgency=medium
 
   * Upload to unstable: Man page updates and add udev rules again
