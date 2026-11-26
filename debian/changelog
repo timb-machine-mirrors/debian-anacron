@@ -1,7 +1,7 @@
 anacron (2.3-53) UNRELEASED; urgency=medium
 
   * d/rules: Manually remove new generated anacron0 from install
-    to /etc/cron.d
+    to /etc/cron.d (Closes: #1154509)
   * Replace d/cron.d with d/anacron.cron.d
   * d/salsa-ci.yml: Ignore uscan test for too many requests error
     from SourceForge
