@@ -1,3 +1,11 @@
+anacron (2.3-53.1) unstable; urgency=high
+
+  [ Sébastien Delafond ]
+  * Non-maintainer upload from the Security Team
+  * Revert "add support for checking scripts"
+
+ -- Sebastien Delafond <seb@debian.org>  Thu, 24 Dec 2026 07:18:56 +0100
+
 anacron (2.3-53) unstable; urgency=medium
 
   * d/rules: Manually remove new generated anacron0 from install
