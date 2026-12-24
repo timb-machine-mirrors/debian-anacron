@@ -25,7 +25,7 @@
 
 /* Error logging
  *
- * We have two levels of logging (plus debugging if -v is used):
+ * We have two levels of logging (plus debugging if DEBUG is defined):
  * "explain" level for informational messages, and "complain" level for errors.
  *
  * We log everything to syslog, see the top of global.h for relevant
@@ -50,16 +50,8 @@ static char truncated[] = " (truncated)";
 static char msg[MAX_MSG + 1];
 static int log_open = 0;
 
-int log_mask = 0;
-
 /* Number of complaints that we've seen */
 int complaints = 0;
-
-static void
-xsetlogmask(int mask)
-{
-    setlogmask(mask);
-}
 
 static void
 xopenlog()
@@ -67,7 +59,6 @@ xopenlog()
     if (!log_open)
     {
 	openlog(program_name, LOG_PID, SYSLOG_FACILITY);
-	xsetlogmask(log_mask);
 	log_open = 1;
     }
 }
@@ -134,42 +125,33 @@ void
 explain(const char *fmt, ...)
 /* Log an "explain" level message */
 {
-    if(log_mask & LOG_MASK(EXPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_default(EXPLAIN_LEVEL, fmt, args);
     va_end(args);
-    }
 }
 
 void
 explain_e(const char *fmt, ...)
 /* Log an "explain" level message, with an error description */
 {
-    if(log_mask & LOG_MASK(EXPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_error(EXPLAIN_LEVEL, fmt, args);
     va_end(args);
-    }
 }
 
 void
 complain(const char *fmt, ...)
 /* Log a "complain" level message */
 {
-    if(log_mask & LOG_MASK(COMPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_default(COMPLAIN_LEVEL, fmt, args);
     va_end(args);
-    }
 
     complaints += 1;
 }
@@ -178,14 +160,12 @@ void
 complain_e(const char *fmt, ...)
 /* Log a "complain" level message, with an error description */
 {
-    if(log_mask & LOG_MASK(COMPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_error(COMPLAIN_LEVEL, fmt, args);
     va_end(args);
-    }
+
     complaints += 1;
 }
 
@@ -193,15 +173,13 @@ void
 die(const char *fmt, ...)
 /* Log a "complain" level message, and exit */
 {
-    if(log_mask & LOG_MASK(COMPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_default(COMPLAIN_LEVEL, fmt, args);
     va_end(args);
     if (getpid() == primary_pid) complain("Aborted");
-    }
+
     exit(FAILURE_EXIT);
 }
 
@@ -209,40 +187,39 @@ void
 die_e(const char *fmt, ...)
 /* Log a "complain" level message, with an error description, and exit */
 {
-    if(log_mask & LOG_MASK(COMPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_error(COMPLAIN_LEVEL, fmt, args);
     va_end(args);
     if (getpid() == primary_pid) complain("Aborted");
-    }
+
     exit(FAILURE_EXIT);
 }
+
+#ifdef DEBUG
+
+/* These are called through the Debug() and Debug_e() macros, defined
+ * in global.h */
 
 void
 xdebug(const char *fmt, ...)
 {
-    if(log_mask & LOG_MASK(DEBUG_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_default(DEBUG_LEVEL, fmt, args);
     va_end(args);
-    }
 }
 
 void
 xdebug_e(const char *fmt, ...)
 {
-    if(log_mask & LOG_MASK(COMPLAIN_LEVEL))
-    {
     va_list args;
 
     va_start(args, fmt);
     log_error(DEBUG_LEVEL, fmt, args);
     va_end(args);
-    }
 }
+
+#endif  /* DEBUG */
