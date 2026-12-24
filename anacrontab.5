@@ -8,15 +8,11 @@ describes the jobs controlled by \fBanacron\fR(8).\&
 Its lines can be of three kinds:  job-description lines, environment
 assignments, or empty lines.\&
 .PP
-Job-description lines are of one of these four forms:
+Job-description lines are of one of these two forms:
 .PP
    period  delay  job-identifier  command
 .PP
    @period_name delay job-identify command
-.PP
-   period  delay  job-identify/hash  command
-.PP
-   @period_name delay job-identify/hash command
 .PP
 The
 .I period
@@ -28,12 +24,6 @@ The
 can contain any non-blank character, except slashes.\&
 It is used to identify the job in Anacron messages, and as the name for the
 job's timestamp file.\&
-The
-.I job-identifier
-can be followed by a forward slash (\fB/\fR) and a hash.\&
-The
-.I hash
-verifies that a file in the command has not changed before running a job.\&
 The
 .I command
 can be any shell command.\&
@@ -65,7 +55,7 @@ the next assignment of the same variable.\&
 Empty lines are either blank lines, lines containing white-space only, or lines
 with white-space followed by a \&'#'\& followed by an arbitrary comment.\&
 .PP
-You can continue a line onto the next line by ending it with a back slash (\fB\e\fR).\&
+You can continue a line onto the next line by ending it with a \&'\e'.\&
 .SH "SEE ALSO"
 \fBanacron\fR(8)
 .PP
