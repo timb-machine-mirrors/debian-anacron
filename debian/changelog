@@ -1,6 +1,7 @@
 anacron (2.3-54) UNRELEASED; urgency=medium
 
   * anacrontab.5, anacron.8: Remove references for checking scripts
+  * d/tests/unittests: Remove hash option testing
 
  -- Lance Lin <lq27267@gmail.com>  Thu, 24 Dec 2026 22:13:41 +0700
 

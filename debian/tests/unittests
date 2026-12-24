@@ -29,7 +29,6 @@ function set_spool
     date -d "-7days" +"%Y%m%d" > spool.new/test.weekly
     date -d "-31days" +"%Y%m%d" > spool.new/test.monthly
     date -d "-1year" +"%Y%m%d" > spool.new/test.yearly
-    #date -d "yesterday" +"%Y%m%d" > spool.new/hash-test.daily
 }
 
 set_spool
@@ -54,19 +53,11 @@ anacron -V
 # print help message
 anacron -h
 
-# # print hash of script
-# hash=$(anacron -H $AUTOPKGTEST_TMP/test.sh)
-# echo "$hash"
-
-# # save hash for anacrontab daily job
-# hash=$(echo -e $hash | sed 's/Hash for anacrontab\: //g')
-
 # generate anacrontab jobs
 echo -e "@daily\t1\ttest.daily\t$AUTOPKGTEST_TMP/test.sh daily test.daily" >> $AUTOPKGTEST_TMP/anacrontab.new
 echo -e "@weekly\t1\ttest.weekly\t$AUTOPKGTEST_TMP/test.sh weekly test.weekly" >> $AUTOPKGTEST_TMP/anacrontab.new
 echo -e "@monthly\t1\ttest.monthly\t$AUTOPKGTEST_TMP/test.sh monthly test.monthly" >> $AUTOPKGTEST_TMP/anacrontab.new
 echo -e "@yearly\t1\ttest.yearly\t$AUTOPKGTEST_TMP/test.sh yearly test.yearly" >> $AUTOPKGTEST_TMP/anacrontab.new
-# echo -e "@daily\t1\thash-test.daily/$hash\t$AUTOPKGTEST_TMP/test.sh hash-daily hash-test.daily" >> $AUTOPKGTEST_TMP/anacrontab.new
 
 for anacrontab in /etc/anacrontab $AUTOPKGTEST_TMP/anacrontab.new anacrontab.new; do
 
